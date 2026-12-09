@@ -6,7 +6,31 @@
   <title>Conor McNally · Projects</title>
   <meta name="description" content="Small, useful software: a voice journal that writes to Obsidian, a personal life dashboard, and a website a pub owner can update without code.">
   <meta name="theme-color" content="#0b0a0f">
+  <link rel="canonical" href="https://conor-mcnally.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Link previews (WhatsApp, iMessage, LinkedIn, Slack, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Conor McNally">
+  <meta property="og:title" content="Conor McNally · Small, useful software">
+  <meta property="og:description" content="A voice journal that writes itself into Obsidian, a personal life dashboard, and a pub website the owner can run without code.">
+  <meta property="og:url" content="https://conor-mcnally.github.io/">
+  <meta property="og:image" content="https://conor-mcnally.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Conor McNally: small, useful software. journalOS, LifeOS, White Horse Inn.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Conor McNally",
+    "url": "https://conor-mcnally.github.io/",
+    "sameAs": ["https://github.com/conor-mcnally"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -68,6 +92,7 @@
           <div class="project-meta">
             <span class="mono idx">01</span>
             <span class="status status-live">In daily use</span>
+            <span class="updated mono" data-repo="journalOS"></span>
           </div>
           <h3>journalOS</h3>
           <p class="tagline">Talk into your iPhone; a journal entry appears in Obsidian.</p>
@@ -119,7 +144,8 @@
         <div class="project-text">
           <div class="project-meta">
             <span class="mono idx">02</span>
-            <span class="status">v1.0.2 · macOS &amp; Windows</span>
+            <span class="status"><span data-release="lifeos">v1.0.2</span> · macOS &amp; Windows</span>
+            <span class="updated mono" data-repo="lifeos"></span>
           </div>
           <h3>LifeOS</h3>
           <p class="tagline">A personal life dashboard: weather, habits, health, schedule, tasks, countdowns, goals and money.</p>
@@ -192,6 +218,7 @@
           <div class="project-meta">
             <span class="mono idx">03</span>
             <span class="status status-wip">Concept · awaiting owner sign-off</span>
+            <span class="updated mono" data-repo="white-horse-inn"></span>
           </div>
           <h3>White Horse Inn redesign</h3>
           <p class="tagline">A new website for a village pub in Saintfield, Co Down, that the owner can run without me.</p>
@@ -269,12 +296,17 @@
       <h2 id="contact-title">Say hello</h2>
       <p class="lede">Want something similar built, or have a question about one of these? Send me an email, or find me on GitHub.</p>
       <div class="hero-links">
-        <a class="btn btn-primary" href="mailto:conor.mcnally01@gmail.com">
+        <a class="btn btn-primary" id="email" data-user="conor.mcnally01" data-domain="gmail.com" href="#contact">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M2 3.5h12v9H2zM2 4l6 4.8L14 4"/></svg>
-          conor.mcnally01@gmail.com
+          <span id="email-text">conor.mcnally01 [at] gmail [dot] com</span>
         </a>
+        <button class="btn" id="copy-email" type="button" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M5.5 5.5V3a1 1 0 0 1 1-1H13a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-2.5M3 5.5h6.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/></svg>
+          <span>Copy email</span>
+        </button>
         <a class="btn" href="https://github.com/conor-mcnally" rel="me">github.com/conor-mcnally</a>
       </div>
+      <p class="copied mono" id="copied" role="status" aria-live="polite"></p>
     </section>
   </main>
 
@@ -283,6 +315,6 @@
     <span class="mono muted">Handmade HTML &amp; CSS</span>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="main.js" defer></script>
 </body>
 </html>

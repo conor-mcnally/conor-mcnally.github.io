@@ -378,3 +378,20 @@ p { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ------------------------------------------------------------------
+   Live GitHub details, copy-email feedback
+   ------------------------------------------------------------------ */
+.updated { color: var(--muted); font-size: .72rem; }
+.updated:empty { display: none; }
+.btn { cursor: pointer; font-family: inherit; }
+.copied { min-height: 1.4em; margin-top: .9rem; color: var(--violet); }
+
+/* ------------------------------------------------------------------
+   404 page
+   ------------------------------------------------------------------ */
+.lost { min-height: calc(100vh - 64px - 90px); display: grid; place-content: center; text-align: center; padding: 4rem 0; }
+.lost .gem-lg { width: 88px; height: 88px; margin: 0 auto 2rem; filter: drop-shadow(0 0 28px rgba(165, 147, 240, 0.35)); }
+.lost h1 { font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4rem); }
+.lost .lede { margin-inline: auto; }
+.lost .hero-links { justify-content: center; }

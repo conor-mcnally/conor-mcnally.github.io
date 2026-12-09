@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Conor McNally</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0a0f">
+  <script>
+    // Old project addresses → new ones (GitHub doesn't redirect after a repo rename)
+    (function () {
+      var moved = { "/white-horse-redesign": "/white-horse-inn" };
+      var path = location.pathname;
+      for (var from in moved) {
+        if (path === from || path.indexOf(from + "/") === 0) {
+          location.replace(moved[from] + path.slice(from.length) + location.search + location.hash);
+          return;
+        }
+      }
+    })();
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Conor McNally, home">
+        <svg class="gem" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2 28 11 22 30H10L4 11Z" fill="#1a1626"/>
+          <path d="M16 2 28 11 16 14Z" fill="#7c6ad6"/>
+          <path d="M16 2 4 11 16 14Z" fill="#a593f0"/>
+          <path d="M4 11 16 14 10 30Z" fill="#3b3160"/>
+          <path d="M28 11 16 14 22 30Z" fill="#2a2347"/>
+          <path d="M16 14 10 30H22Z" fill="#1f1a33"/>
+        </svg>
+        <span>Conor McNally</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="lost wrap">
+    <svg class="gem-lg" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2 28 11 22 30H10L4 11Z" fill="#1a1626"/>
+      <path d="M16 2 28 11 16 14Z" fill="#7c6ad6"/>
+      <path d="M16 2 4 11 16 14Z" fill="#a593f0"/>
+      <path d="M4 11 16 14 10 30Z" fill="#3b3160"/>
+      <path d="M28 11 16 14 22 30Z" fill="#2a2347"/>
+      <path d="M16 14 10 30H22Z" fill="#1f1a33"/>
+    </svg>
+    <p class="mono muted">404</p>
+    <h1>Nothing to see here.</h1>
+    <p class="lede">This page doesn't exist, or it has moved. The projects are all on the home page.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="/">Back to the portfolio</a>
+      <a class="btn" href="/#projects">See the projects</a>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <span class="mono muted">Conor McNally</span>
+    <a class="mono muted" href="/">conor-mcnally.github.io</a>
+  </footer>
+</body>
+</html>
