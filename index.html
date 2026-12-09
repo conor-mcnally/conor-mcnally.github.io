@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conor McNally · Projects</title>
+  <meta name="description" content="Small, useful software: a voice journal that writes to Obsidian, a personal life dashboard, and a website a pub owner can update without code.">
+  <meta name="theme-color" content="#0b0a0f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Conor McNally, home">
+        <svg class="gem" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2 28 11 22 30H10L4 11Z" fill="#1a1626"/>
+          <path d="M16 2 28 11 16 14Z" fill="#7c6ad6"/>
+          <path d="M16 2 4 11 16 14Z" fill="#a593f0"/>
+          <path d="M4 11 16 14 10 30Z" fill="#3b3160"/>
+          <path d="M28 11 16 14 22 30Z" fill="#2a2347"/>
+          <path d="M16 14 10 30H22Z" fill="#1f1a33"/>
+        </svg>
+        <span>Conor McNally</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Currently building</p>
+      <h1>I make small, useful software <em>for my own life,</em> and for the people around me.</h1>
+      <p class="lede">
+        A voice journal that writes itself into Obsidian. A dashboard for habits, health and money.
+        A website a pub owner can update without touching code. Each one solves a problem I or
+        someone I know actually had.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#projects">See the projects</a>
+        <a class="btn" href="https://github.com/conor-mcnally" rel="me">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects wrap" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p class="mono muted">03 · all open source</p>
+      </div>
+
+      <!-- journalOS -->
+      <article class="project">
+        <div class="project-text">
+          <div class="project-meta">
+            <span class="mono idx">01</span>
+            <span class="status status-live">In daily use</span>
+          </div>
+          <h3>journalOS</h3>
+          <p class="tagline">Talk into your iPhone; a journal entry appears in Obsidian.</p>
+          <p>
+            I used to journal by talking to ChatGPT, copying what it wrote and pasting it into
+            Apple Journal. It worked, but my entries were stuck in an app. Now I record a voice note
+            with an iPhone Shortcut, and within a minute or so of my Mac seeing it, a Markdown entry
+            lands in my vault: transcribed, titled, dated, and tagged with where I was, the weather
+            and my mood.
+          </p>
+          <ul class="points">
+            <li><strong>No server.</strong> The phone drops files into iCloud; a background agent on the Mac picks them up. If the Mac is off, recordings wait.</li>
+            <li><strong>Privacy first.</strong> Only the audio and transcript go to Groq, with Zero Data Retention on. Photos never leave my devices, and logs never contain what I said.</li>
+            <li><strong>Can't damage the vault.</strong> It only ever creates new notes, and archives a recording only after its note is written and checked.</li>
+          </ul>
+          <ul class="tags" aria-label="Built with">
+            <li>Python 3.12</li><li>Groq Whisper</li><li>iOS Shortcuts</li><li>launchd</li><li>Obsidian</li><li>pytest + CI</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/conor-mcnally/journalOS">Source on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <figure class="project-visual" aria-label="Example journal note in Obsidian">
+          <div class="window note">
+            <div class="window-bar">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono window-title">Journal / 2026-12-06 00-41 Background test.md</span>
+            </div>
+            <div class="note-body">
+              <div class="props">
+                <div class="prop"><span>date</span><b>2026-12-06</b></div>
+                <div class="prop"><span>time</span><b>00:41</b></div>
+                <div class="prop"><span>mood</span><b class="pill">calm</b></div>
+                <div class="prop"><span>location</span><b>Belfast, Northern Ireland</b></div>
+                <div class="prop"><span>weather</span><b>Clear, 4°C</b></div>
+                <div class="prop"><span>source</span><b class="mono">groq-whisper-large-v3-turbo</b></div>
+              </div>
+              <p class="note-title">Background test</p>
+              <p class="note-text">I walked along the river and watched two swans chase a seagull away from the bridge.</p>
+            </div>
+          </div>
+          <figcaption class="mono">voice note → iCloud → Mac → Groq → vault</figcaption>
+        </figure>
+      </article>
+
+      <!-- LifeOS -->
+      <article class="project flip">
+        <div class="project-text">
+          <div class="project-meta">
+            <span class="mono idx">02</span>
+            <span class="status">v1.0.2 · macOS &amp; Windows</span>
+          </div>
+          <h3>LifeOS</h3>
+          <p class="tagline">A personal life dashboard: weather, habits, health, schedule, tasks, countdowns, goals and money.</p>
+          <p>
+            One screen for the things I check every day, edited in place and saved locally.
+            It started as a React web app and is now a desktop app with installers for Mac and
+            Windows, plus in-app update notices.
+          </p>
+          <ul class="points">
+            <li><strong>Pulls in real data.</strong> Garmin sleep and health, calendars over CalDAV, weather from Open-Meteo, and Duolingo and Chess.com streaks.</li>
+            <li><strong>A weekly review with insights</strong> that look across your history for patterns, like which habits or bedtimes go with better sleep.</li>
+            <li><strong>Ten themes</strong>, from Paper to Skyrim to Starship, and every one is checked by the tests for readable contrast.</li>
+          </ul>
+          <ul class="tags" aria-label="Built with">
+            <li>React</li><li>Vite</li><li>Tailwind</li><li>Electron</li><li>Express</li><li>Vitest</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/conor-mcnally/lifeos/releases/latest">Download <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/conor-mcnally/lifeos">Source on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <figure class="project-visual" aria-label="Sketch of the LifeOS dashboard">
+          <div class="window dash">
+            <div class="window-bar">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono window-title">LifeOS</span>
+            </div>
+            <div class="dash-body">
+              <div class="glance">
+                <span>😴 <b>84</b> sleep</span>
+                <span>⛅ <b>9°</b></span>
+                <span>✅ <b>3/5</b> habits</span>
+                <span>🎄 <b>16</b> days</span>
+              </div>
+              <div class="dash-grid">
+                <div class="tile">
+                  <p class="tile-h">Habits</p>
+                  <div class="habit"><span>🏃 Morning run</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+                  <div class="habit"><span>📖 Read</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i></span></div>
+                  <div class="habit"><span>🦉 Duolingo</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+                </div>
+                <div class="tile">
+                  <p class="tile-h">Sleep · 7 days</p>
+                  <div class="bars" aria-hidden="true">
+                    <i style="--h:62%"></i><i style="--h:78%"></i><i style="--h:55%"></i><i style="--h:84%"></i><i style="--h:71%"></i><i style="--h:90%"></i><i style="--h:84%"></i>
+                  </div>
+                </div>
+                <div class="tile">
+                  <p class="tile-h">Tasks</p>
+                  <div class="task done">Book dentist</div>
+                  <div class="task">Renew car tax</div>
+                  <div class="task">Ship v1.0.3</div>
+                </div>
+                <div class="tile">
+                  <p class="tile-h">Goals</p>
+                  <div class="goal"><span>Savings</span><div class="track"><i style="--w:64%"></i></div></div>
+                  <div class="goal"><span>Half marathon</span><div class="track"><i style="--w:40%"></i></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mono">illustration · sample data</figcaption>
+        </figure>
+      </article>
+
+      <!-- White Horse -->
+      <article class="project">
+        <div class="project-text">
+          <div class="project-meta">
+            <span class="mono idx">03</span>
+            <span class="status status-wip">Concept · awaiting owner sign-off</span>
+          </div>
+          <h3>White Horse Inn redesign</h3>
+          <p class="tagline">A new website for a village pub in Saintfield, Co Down, that the owner can run without me.</p>
+          <p>
+            The brief was really about maintenance: menus, offers and opening hours change all the
+            time, and the owner shouldn't need a developer, or a Squarespace bill, to change them.
+            They sign in at <span class="mono">/admin</span> with an email address, edit a form, and the
+            site rebuilds and goes live a minute or two later.
+          </p>
+          <ul class="points">
+            <li><strong>Tiny static generator.</strong> One Python file and no dependencies turns content JSON and page templates into the site.</li>
+            <li><strong>Fails safe.</strong> A mistyped placeholder stops the build, so a broken page never goes live; the previous version stays up.</li>
+            <li><strong>Honest preview.</strong> Preview builds carry a "concept, not the official site" strip and aren't indexed by search engines.</li>
+          </ul>
+          <ul class="tags" aria-label="Built with">
+            <li>Python</li><li>HTML &amp; CSS</li><li>Pages CMS</li><li>GitHub Actions</li><li>GitHub Pages</li>
+          </ul>
+          <div class="links">
+            <a href="https://conor-mcnally.github.io/white-horse-redesign/">View the concept <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/conor-mcnally/white-horse-redesign">Source on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <figure class="project-visual" aria-label="Sketch of the White Horse Inn concept site">
+          <div class="window site">
+            <div class="window-bar">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono window-title">whitehorsesaintfield.com</span>
+            </div>
+            <div class="site-body">
+              <div class="site-strip">Concept redesign: not the official website</div>
+              <div class="site-nav"><b>The White Horse Inn</b><span>Menus · Flaming Crust · No.55 · Gallery</span></div>
+              <div class="site-hero">
+                <p class="site-kicker">Main Street · Saintfield · Co Down</p>
+                <p class="site-h">Welcome to the <em>White Horse Inn</em></p>
+                <span class="site-btn">View our menus →</span>
+              </div>
+              <div class="site-cms">
+                <span class="mono">/admin</span>
+                <div class="cms-row"><span>Opening hours</span><b>Save</b></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mono">owner edits → commit → Actions build → live</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="approach wrap" aria-labelledby="approach-title">
+      <div class="section-head">
+        <h2 id="approach-title">How I build</h2>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <span class="mono idx">a</span>
+          <h3>You own your data</h3>
+          <p>Journal entries are plain Markdown in my own vault. LifeOS exports everything as a JSON backup. Nothing is locked in an app.</p>
+        </div>
+        <div class="principle">
+          <span class="mono idx">b</span>
+          <h3>Small and boring on purpose</h3>
+          <p>journalOS installs in about 20 MB. The pub site has no dependencies at all. Fewer moving parts means fewer things to break.</p>
+        </div>
+        <div class="principle">
+          <span class="mono idx">c</span>
+          <h3>Written for the person using it</h3>
+          <p>Step-by-step install guides, an owner's guide in plain English, and errors that say what to do next.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact wrap" aria-labelledby="contact-title">
+      <h2 id="contact-title">Say hello</h2>
+      <p class="lede">Want something similar built, or have a question about one of these? The quickest way to reach me is on GitHub.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/conor-mcnally" rel="me">github.com/conor-mcnally</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span class="mono muted">© <span id="year">2026</span> Conor McNally</span>
+    <span class="mono muted">Handmade HTML &amp; CSS</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
