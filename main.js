@@ -42,15 +42,12 @@ document.getElementById("year").textContent = new Date().getFullYear();
 })();
 
 // ---------------------------------------------------------------------------
-// Live project details from GitHub's public API.
-// No token: 60 requests/hour per visitor, so results are cached for the
-// session. If anything fails, the static text in the HTML stays as it is.
+// Project details from GitHub ("updated 2 days ago", latest LifeOS version).
+// A daily GitHub Actions job saves them to github.json next to this page
+// (see scripts/github_data.py), so the browser never contacts GitHub.
+// If the file is missing (e.g. previewing locally), the HTML's text stays.
 // ---------------------------------------------------------------------------
 (function github() {
-  const OWNER = "conor-mcnally";
-  const CACHE_KEY = "gh-cache-v1";
-  const CACHE_MS = 30 * 60 * 1000;
-
   const repoEls = document.querySelectorAll("[data-repo]");
   const releaseEls = document.querySelectorAll("[data-release]");
   if (!repoEls.length && !releaseEls.length) return;
@@ -65,39 +62,19 @@ document.getElementById("year").textContent = new Date().getFullYear();
     return "just now";
   };
 
-  const getJSON = (path) =>
-    fetch(`https://api.github.com/${path}`, { headers: { Accept: "application/vnd.github+json" } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-
-  async function load() {
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-      if (cached && Date.now() - cached.at < CACHE_MS) return cached.data;
-    } catch {}
-
-    const repos = [...new Set([...repoEls].map((el) => el.dataset.repo))];
-    const releases = [...new Set([...releaseEls].map((el) => el.dataset.release))];
-    const data = { pushed: {}, release: {} };
-
-    await Promise.all([
-      ...repos.map((r) => getJSON(`repos/${OWNER}/${r}`).then((j) => { data.pushed[r] = j.pushed_at; }).catch(() => {})),
-      ...releases.map((r) => getJSON(`repos/${OWNER}/${r}/releases/latest`).then((j) => { data.release[r] = j.tag_name; }).catch(() => {})),
-    ]);
-
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data })); } catch {}
-    return data;
-  }
-
-  load().then(({ pushed, release }) => {
-    repoEls.forEach((el) => {
-      const iso = pushed[el.dataset.repo];
-      if (!iso) return;
-      el.textContent = `updated ${ago(iso)}`;
-      el.title = new Date(iso).toLocaleString();
-    });
-    releaseEls.forEach((el) => {
-      const tag = release[el.dataset.release];
-      if (tag) el.textContent = tag.startsWith("v") ? tag : `v${tag}`;
-    });
-  });
+  fetch("github.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(({ pushed = {}, release = {} }) => {
+      repoEls.forEach((el) => {
+        const iso = pushed[el.dataset.repo];
+        if (!iso) return;
+        el.textContent = `updated ${ago(iso)}`;
+        el.title = new Date(iso).toLocaleString();
+      });
+      releaseEls.forEach((el) => {
+        const tag = release[el.dataset.release];
+        if (tag) el.textContent = tag.startsWith("v") ? tag : `v${tag}`;
+      });
+    })
+    .catch(() => {});
 })();
