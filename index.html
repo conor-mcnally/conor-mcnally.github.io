@@ -100,7 +100,8 @@
             Apple Journal. It worked, but my entries were stuck in an app. Now I record a voice note
             with an iPhone Shortcut, and within a minute or so of my Mac seeing it, a Markdown entry
             lands in my vault: transcribed, titled, dated, and tagged with where I was, the weather
-            and my mood.
+            and my mood. A one-off importer brought my old Apple Journal entries across too, with
+            their photos, places and moods.
           </p>
           <ul class="points">
             <li><strong>No server.</strong> The phone drops files into iCloud; a background agent on the Mac picks them up. If the Mac is off, recordings wait.</li>
@@ -143,25 +144,29 @@
         <div class="project-text">
           <div class="project-meta">
             <span class="mono idx">02</span>
-            <span class="status"><span data-release="lifeos">v1.0.5</span> · macOS &amp; Windows</span>
+            <span class="status"><span data-release="lifeos">v1.2.0</span> · macOS &amp; Windows</span>
             <span class="updated mono" data-repo="lifeos"></span>
           </div>
           <h3>LifeOS</h3>
-          <p class="tagline">A personal life dashboard: weather, habits, health, schedule, tasks, countdowns, goals and money.</p>
+          <p class="tagline">A personal dashboard for the desktop: habits, health, my day, tasks, goals, money and mood, filled in by Garmin, Strava and Spotify.</p>
           <p>
-            One screen for the things I check every day, edited in place and saved locally.
-            It started as a React web app and is now a desktop app with installers for Mac and
-            Windows, plus in-app update notices.
+            One screen for the things I check every day, edited in place and kept on my own computer,
+            with no account and no server. It started as a React web app and is now a desktop app for
+            Mac and Windows that updates itself. It has its own product page, with a live demo that runs
+            the real dashboard in your browser on made-up data.
           </p>
           <ul class="points">
-            <li><strong>Pulls in real data.</strong> Garmin sleep and health, calendars over CalDAV, weather from Open-Meteo, and Duolingo and Chess.com streaks.</li>
+            <li><strong>Pulls in real data.</strong> Garmin sleep and health, Strava runs and rides, Spotify listening, calendars over CalDAV, weather from Open-Meteo, and Duolingo and Chess.com streaks. Habits can tick themselves and goals fill in from Strava.</li>
             <li><strong>A weekly review with insights</strong> that look across your history for patterns, like which habits or bedtimes go with better sleep.</li>
             <li><strong>Ten themes</strong>, from Paper to Skyrim to Starship, and every one is checked by the tests for readable contrast.</li>
+            <li><strong>Open to contributions</strong> under the MIT licence. Every pull request is tested, built and opened as a packaged app on Mac and Windows before it can merge.</li>
           </ul>
           <ul class="tags" aria-label="Built with">
-            <li>React</li><li>Vite</li><li>Tailwind</li><li>Electron</li><li>Express</li><li>Vitest</li>
+            <li>React</li><li>Vite</li><li>Tailwind</li><li>Electron</li><li>Express</li><li>Vitest</li><li>GitHub Actions</li>
           </ul>
           <div class="links">
+            <a href="https://conor-mcnally.github.io/lifeos/">Product page <span aria-hidden="true">→</span></a>
+            <a href="https://conor-mcnally.github.io/lifeos/demo/">Live demo <span aria-hidden="true">→</span></a>
             <a href="https://github.com/conor-mcnally/lifeos/releases/latest">Download <span aria-hidden="true">→</span></a>
             <a href="https://github.com/conor-mcnally/lifeos">Source on GitHub <span aria-hidden="true">→</span></a>
           </div>
