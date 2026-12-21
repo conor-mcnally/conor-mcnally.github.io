@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Conor McNally · Projects</title>
-  <meta name="description" content="Small, useful software: a voice journal that writes to Obsidian, a personal life dashboard, and a website a pub owner can update without code.">
+  <meta name="description" content="Small, useful software: a voice journal that writes to Obsidian, a personal life dashboard, a website a pub owner can update without code, and a forest in the terminal that grows as I code.">
   <meta name="theme-color" content="#0b0a0f">
   <link rel="canonical" href="https://conor-mcnally.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -66,8 +66,8 @@
       <h1>I make small, useful software <em>for my own life,</em> and for the people around me.</h1>
       <p class="lede">
         A voice journal that writes itself into Obsidian. A dashboard for habits, health and money.
-        A website a pub owner can update without touching code. Each one solves a problem I or
-        someone I know actually had.
+        A website a pub owner can update without touching code. A forest in my terminal that grows
+        as I work. Each one solves a problem I or someone I know actually had.
       </p>
       <div class="hero-links">
         <a class="btn btn-primary" href="#projects">See the projects</a>
@@ -82,7 +82,7 @@
     <section id="projects" class="projects wrap" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p class="mono muted">03 · all open source</p>
+        <p class="mono muted">07 · most open source</p>
       </div>
 
       <!-- journalOS -->
@@ -235,6 +235,7 @@
           <ul class="points">
             <li><strong>Tiny static generator.</strong> One Python file and no dependencies turns content JSON and page templates into the site.</li>
             <li><strong>Fails safe.</strong> A mistyped placeholder stops the build, so a broken page never goes live; the previous version stays up.</li>
+            <li><strong>Reads the drinks list for you.</strong> When the owner uploads a new No.55 cocktail list as a PDF, a workflow reads the cocktails out of it (bold names, italic ingredients, prices) and puts them on the page as text, with no AI or paid service. If a PDF doesn't fit the usual design, nothing changes and the run is flagged.</li>
             <li><strong>Honest preview.</strong> Preview builds carry a "concept, not the official site" strip and aren't indexed by search engines.</li>
           </ul>
           <ul class="tags" aria-label="Built with">
@@ -269,6 +270,135 @@
           <figcaption class="mono">owner edits → commit → Actions build → live</figcaption>
         </figure>
       </article>
+
+      <!-- Grove -->
+      <article class="project flip">
+        <div class="project-text">
+          <div class="project-meta">
+            <span class="mono idx">04</span>
+            <span class="status status-live">Just planted</span>
+            <span class="updated mono" data-repo="grove"></span>
+          </div>
+          <h3>Grove</h3>
+          <p class="tagline">A forest in your terminal. Every project is a tree that grows as you work on it.</p>
+          <p>
+            I wanted to <em>see</em> what I'd been working on, not read another list. Grove looks at my
+            git history and my Claude Code sessions and draws each project in <span class="mono">~/code</span>
+            as a tree: a seed for something I started last night, an ancient birch for LifeOS. Folders of
+            projects, like my websites, become paths through the forest.
+          </p>
+          <ul class="points">
+            <li><strong>Grows from real work.</strong> Commits, coding sessions, merged pull requests and age take a tree from seed to ancient. Merged PRs make it blossom, a bird moves in at 100 commits, and a tree left alone for three weeks dozes off.</li>
+            <li><strong>Lives in real time.</strong> It follows the actual season and time of day: snow in winter, owls and fireflies at night.</li>
+            <li><strong>Only ever reads.</strong> No dependencies beyond Node 20, nothing written anywhere, and a test suite on Node's built-in runner.</li>
+          </ul>
+          <ul class="tags" aria-label="Built with">
+            <li>Node.js</li><li>ANSI terminal art</li><li>Zero dependencies</li><li>node:test</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/conor-mcnally/grove">Source on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <figure class="project-visual" aria-label="Grove in a terminal on a winter night: an ancient birch for LifeOS and a pine for journalOS">
+          <div class="window term">
+            <div class="window-bar">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono window-title">~/code · grove still</span>
+            </div>
+<pre class="term-body grove-art" aria-hidden="true">  <b>The Grove</b>  <span class="dim">winter night · 9 projects</span>
+
+<span class="snow">          v</span>
+<span class="lf">         :</span>
+<span class="lf">        :::</span>  <span class="snow">.</span>                    <span class="pn">.*^</span>
+<span class="lf">     %: ** %</span>                       <span class="pn">*^*</span>
+<span class="lf">      *:%  %*</span>                     <span class="pn">^*^*^</span>
+<span class="lf">       </span><span class="owl">(o,o)</span><span class="lf">%%</span>                     <span class="pn">*^*</span>
+<span class="lf">       :% ** %</span>           <span class="snow">* .</span>      <span class="pn">^*^*^</span>
+<span class="lf">       **   %</span>                    <span class="pn">*^^^*^*</span>
+<span class="lf">       %  %</span>                       <span class="pn">^*^*^</span>
+<span class="snow">  *.</span>   <span class="tr">|  |</span>     <span class="snow">.     .</span>          <span class="pn">*^*^*^*</span>
+       <span class="tr">|  |</span>     <span class="snow">*</span>               <span class="pn">^*^*^*^*^</span>
+       <span class="tr">|  |</span>                         <span class="tr">|</span>
+      <span class="tr">/|  |\</span>                        <span class="tr">|</span>
+<span class="gr">_..-.--_.-._-.-._-_           _-._._-.-..-_</span>
+      <b>lifeOS</b>                    <b>journalOS</b>
+  <span class="dim">Birch · ancient              Pine · tree</span>
+<span class="dim">11 sessions · 123 commits  6 sessions · 55 commits</span></pre>
+          </div>
+          <figcaption class="mono">git history + Claude Code sessions → trees</figcaption>
+        </figure>
+      </article>
+
+      <!-- Smaller things -->
+      <div class="minis-head">
+        <h3>Smaller things</h3>
+        <p class="muted">A company site and two terminal tools I use every day.</p>
+      </div>
+      <div class="minis">
+        <article class="mini">
+          <div class="project-meta">
+            <span class="mono idx">05</span>
+            <span class="status status-live">Live</span>
+            <span class="updated mono" data-repo="ag47"></span>
+          </div>
+          <h4>Ag47</h4>
+          <p class="tagline">The website for the software studio I'm starting.</p>
+          <div class="mini-visual ag47-tile" aria-hidden="true">
+            <div class="ag-el"><span class="ag-n">47</span><span class="ag-sym">Ag</span><span class="ag-name">Silver</span></div>
+            <p>Useful software, <br>built properly.</p>
+          </div>
+          <p>A studio with its own products, starting with LifeOS, and websites, apps and automation for businesses. White and silver to match the name (silver is element 47), and one script renames the whole thing, repo and address included, once the name is final.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>HTML &amp; CSS</li><li>GitHub Actions</li><li>Bash</li>
+          </ul>
+          <div class="links">
+            <a href="https://conor-mcnally.github.io/ag47/">Visit the site <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/conor-mcnally/ag47">Source <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="mini">
+          <div class="project-meta">
+            <span class="mono idx">06</span>
+            <span class="status">Terminal tool</span>
+          </div>
+          <h4>hq</h4>
+          <p class="tagline">One command for everything I've set up on my Mac.</p>
+<pre class="mini-visual term-body" aria-hidden="true"><b>🏰 hq</b>  <span class="dim">2 tools · 3 apps · 3 helpers</span>
+<span class="ok">✨ Everything looks happy.</span>
+<span class="dim">── 🧰 Your tools ──────────</span>
+🌳 grove      <span class="dim">$ grove</span>
+🛰️ sites      <span class="dim">$ sites · </span><span class="ok">● probe</span>
+<span class="dim">── 📱 Your apps ───────────</span>
+🎙️ journalOS  <span class="ok">● watcher</span>
+🌞 lifeOS     <span class="dim">$ lifeos</span></pre>
+          <p>Every project, background job, running dev server and shell shortcut in one searchable picker. Start, tail, restart or stop any of them, and it notices on its own when something's new, stopped or broken.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Python</li><li>uv</li><li>Rich</li><li>fzf</li><li>launchd</li>
+          </ul>
+        </article>
+
+        <article class="mini">
+          <div class="project-meta">
+            <span class="mono idx">07</span>
+            <span class="status">Terminal tool</span>
+          </div>
+          <h4>sites</h4>
+          <p class="tagline">A tiny Kubernetes-style monitor for every site I host.</p>
+<pre class="mini-visual term-body" aria-hidden="true"><b>SITES</b>  <span class="ok">● all up</span>
+<span class="dim">site             status  ms  links</span>
+white-horse-inn  <span class="ok">● up</span>    77  <span class="ok">✓</span> 23
+lifeos           <span class="ok">● up</span>    73  <span class="ok">✓</span> 34
+ag47             <span class="ok">● up</span>    88  <span class="ok">✓</span> 9
+home             <span class="ok">● up</span>    64  <span class="ok">✓</span> 9
+<span class="dim">just now  white-horse-inn · deployed</span></pre>
+          <p>Probes every GitHub Pages site on my account, retries before calling one down, and sends a Mac notification when it goes down and comes back. Also checks links, deploys and visitor counts, redeploys with one key, and keeps watch in the background when the dashboard's closed.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Python</li><li>httpx</li><li>Rich</li><li>gh CLI</li><li>launchd</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <!-- Approach -->

@@ -361,6 +361,79 @@ p { margin: 0; }
 .cms-row { display: flex; justify-content: space-between; align-items: center; margin-top: .3rem; }
 .cms-row b { background: #1d3631; color: #fff; font-weight: 500; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; }
 
+/* Terminal windows (Grove, hq, sites) */
+.term-body {
+  margin: 0; padding: 1.1rem 1.2rem 1.3rem;
+  font-family: var(--mono); line-height: 1.35; color: var(--text-2);
+  background: #0d0b12; white-space: pre; overflow: hidden;
+}
+.term-body b { color: var(--text); font-weight: 600; }
+.term-body .dim { color: var(--muted); }
+.term-body .ok { color: var(--green); }
+.term-body .lf { color: #8fd49c; }
+/* 50 columns of art: scale the font so it always fits the window */
+.grove-art { font-size: clamp(8px, 1.15vw, 12.5px); }
+.grove-art .pn { color: #5fb27f; }
+.grove-art .tr { color: #a7825c; }
+.grove-art .gr { color: #6f6880; }
+.grove-art .snow { color: #dcd8ec; }
+.grove-art .owl { color: var(--amber); }
+@media (max-width: 880px) { .grove-art { font-size: clamp(7px, 2.6vw, 12.5px); } }
+
+/* Smaller things: three compact cards under the main projects */
+.minis-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding-top: clamp(3rem, 7vw, 5rem); margin-bottom: 1.5rem;
+}
+.minis-head h3 { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.1rem); }
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-bottom: clamp(1rem, 3vw, 2rem); }
+.mini {
+  display: flex; flex-direction: column; min-width: 0;
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.4rem 1.4rem 1.5rem;
+  transition: border-color .3s, transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.mini:hover { border-color: rgba(165, 147, 240, 0.25); transform: translateY(-3px); }
+.mini .project-meta { margin-bottom: .8rem; }
+.mini h4 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.9rem; line-height: 1.1; }
+.mini .tagline { font-size: .98rem; margin: .4rem 0 1rem; }
+.mini > p:not(.tagline) { color: var(--text-2); font-size: .92rem; }
+.mini .tags { margin-top: 1.1rem; }
+.mini .links { margin-top: auto; padding-top: 1.2rem; gap: 1.2rem; }
+.mini .links a { font-size: .9rem; }
+.mini-visual {
+  margin-bottom: 1rem; border-radius: 10px; border: 1px solid var(--line);
+  font-size: clamp(9px, .78vw, 11px);
+}
+
+/* Ag47 tile, in the studio's own silver palette */
+.ag47-tile {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.1rem;
+  background: linear-gradient(160deg, #fbfbfd, #e6e8ee); color: #1b1d26;
+}
+.ag47-tile p { font-family: var(--sans); font-size: .95rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.ag-el {
+  flex: none; display: grid; width: 74px; height: 74px; padding: .35rem .45rem;
+  border-radius: 8px; border: 1px solid #c9ccd6;
+  background: linear-gradient(145deg, #ffffff, #cfd3dc);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(40, 44, 70, .5);
+  font-family: var(--sans); line-height: 1;
+}
+.ag-n { font-size: .62rem; color: #5b5fd6; font-weight: 600; }
+.ag-sym { font-size: 1.7rem; font-weight: 700; align-self: center; }
+.ag-name { font-size: .55rem; color: #6a6e7c; text-transform: uppercase; letter-spacing: .08em; }
+
+@media (max-width: 980px) {
+  .minis { grid-template-columns: 1fr 1fr; }
+  .mini:last-child { grid-column: 1 / -1; }
+  .mini-visual { font-size: 11px; }
+}
+@media (max-width: 640px) {
+  .minis { grid-template-columns: 1fr; }
+  .mini-visual { font-size: clamp(9px, 2.6vw, 11px); }
+}
+
 /* ------------------------------------------------------------------
    Approach
    ------------------------------------------------------------------ */
