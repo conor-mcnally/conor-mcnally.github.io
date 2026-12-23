@@ -1,41 +1,79 @@
 #!/usr/bin/env python3
-"""Draw the topographic contour lines behind the hero (hero-contours.svg) and
-the contact block (contact-contours.svg).
+"""Draw the map of projects at the top of the page, and the contour lines on
+the contact block.
 
-A made-up hill (a few overlapping bumps plus gentle ripples) is sampled on a
-grid, marching squares traces a line at each height, and the lines are
-smoothed and simplified. Every fifth line is an "index" contour, drawn a
-little stronger, like on a real map. A blue pin marks the summit.
+Every project is a hill. The more commits it has, the taller and wider its hill
+(on a log scale, so a new project still shows up). The terrain is sampled on a
+grid, marching squares traces a line at each height, and the lines are smoothed
+and simplified. Every fifth line is an "index" contour, drawn a little stronger,
+like on a real map.
+
+There are two versions of the map: a wide one for computers and a tall one for
+phones, with the hills arranged to fit each. This script writes:
+
+  map-wide.svg, map-tall.svg   the contour lines
+  contact-contours.svg         the wide map's lines in paper colour
+  index.html                   the place names, between <!-- map:start --> and
+                               <!-- map:end -->, positioned over the hills
 
 Run from the repo root:  python3 scripts/contours.py
-Change BUMPS, LEVELS or the colours below and run it again.
+To add a project or change its size, edit PLACES and run it again.
 """
 import math
+import re
 from pathlib import Path
 
-W, H = 1000, 800          # SVG size (viewBox)
 STEP = 5                  # grid spacing in px: smaller = smoother, bigger file
-LEVELS = 34               # number of contour lines
-INK = "#3a2c20"
-BLUE = "#2c4a7c"
-PAPER = "#f6f2ea"
+LEVELS = 30               # number of contour lines
+LINE = "#8f9bae"          # ordinary contours: blue-grey
+INDEX = "#25437a"         # every fifth contour: ink blue
+PAPER = "#f3f1ec"
 
-# (x, y, spread, height): the summit is the tallest bump
-BUMPS = [
-    (620, 560, 150, 1.00),   # summit: beside the intro text, clear of the headline
-    (900, 200, 150, 0.75),
-    (380, 250, 190, 0.35),
-    (980, 700, 120, 0.40),
-    (250, 700, 160, 0.25),
+WIDE = (1600, 720)
+TALL = (800, 1040)
+
+# name, link, commits, major?, (x, y) on the wide map, (x, y) on the tall map
+PLACES = [
+    ("LifeOS",          "#lifeos",      123, True,  (1060, 290), (520, 300)),
+    ("journalOS",       "#journalos",    55, True,  (560, 360),  (230, 530)),
+    ("White Horse Inn", "#white-horse",  20, True,  (1370, 520), (560, 770)),
+    ("Grove",           "#grove",         3, True,  (200, 230),  (175, 175)),
+    ("Homestead",       "#homestead",     2, True,  (290, 560),  (170, 870)),
+    ("Spec Book",       "#spec-book",     9, False, (850, 590),  (360, 985)),
+    ("Ag47",            "#ag47",          2, False, (1450, 140), (660, 110)),
+    ("hq",              "#hq",            1, False, (760, 130),  (400, 90)),
+    ("sites",           "#sites",         1, False, (1130, 640), (640, 520)),
 ]
 
+# Unnamed low ground between the projects, so the map isn't empty in between
+FOOTHILLS = {
+    WIDE: [(380, 110, 120, 0.07), (720, 500, 140, 0.08), (1290, 90, 120, 0.07),
+           (1580, 690, 120, 0.08), (40, 690, 120, 0.07), (930, 440, 110, 0.09)],
+    TALL: [(60, 380, 100, 0.07), (770, 300, 90, 0.07), (430, 680, 110, 0.08),
+           (770, 1000, 100, 0.07), (30, 1010, 90, 0.06)],
+}
 
-def height(x, y):
-    h = sum(a * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * s * s)) for bx, by, s, a in BUMPS)
-    # gentle ripples so the lines aren't perfect ellipses
-    h += 0.035 * math.sin(x / 61 + 1.3) * math.cos(y / 47 - 0.4)
-    h += 0.02 * math.sin((x + y) / 33)
-    return h
+
+def hills(size):
+    """(x, y, spread, height) for every hill on one version of the map."""
+    top = math.log(1 + max(p[2] for p in PLACES))
+    out = []
+    for _, _, commits, major, wide, tall in PLACES:
+        h = 0.18 + 0.82 * math.log(1 + commits) / top
+        spread = (38 + 92 * h) * (1 if size == WIDE else 0.85)
+        x, y = wide if size == WIDE else tall
+        out.append((x, y, spread, h))
+    return out + FOOTHILLS[size]
+
+
+def height_fn(bumps):
+    def height(x, y):
+        h = sum(a * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * s * s)) for bx, by, s, a in bumps)
+        # gentle ripples so the lines aren't perfect ellipses
+        h += 0.03 * math.sin(x / 61 + 1.3) * math.cos(y / 47 - 0.4)
+        h += 0.018 * math.sin((x + y) / 33)
+        return h
+    return height
 
 
 def trace(grid, nx, ny, level):
@@ -123,12 +161,12 @@ def simplify(pts, tol=0.5):
     return simplify(pts[: idx + 1], tol)[:-1] + simplify(pts[idx:], tol)
 
 
-def main():
-    nx, ny = W // STEP + 1, H // STEP + 1
+def contours(size):
+    w, h = size
+    height = height_fn(hills(size))
+    nx, ny = w // STEP + 1, h // STEP + 1
     grid = [[height(i * STEP, j * STEP) for i in range(nx)] for j in range(ny)]
     top = max(max(r) for r in grid)
-    summit = max(((i * STEP, j * STEP) for j in range(ny) for i in range(nx)), key=lambda p: height(*p))
-
     paths = []
     for n in range(1, LEVELS + 1):
         level = top * n / (LEVELS + 1)
@@ -138,40 +176,64 @@ def main():
                 continue
             closed = math.dist(line[0], line[-1]) < 1e-6
             pts = simplify(chaikin(line[:-1] if closed else line, closed))
-            d.append("M" + " ".join(f"{x:.1f} {y:.1f}" for x, y in pts) + ("Z" if closed else ""))
+            d.append("M" + " ".join(f"{x:.0f} {y:.0f}" for x, y in pts) + ("Z" if closed else ""))
         if d:
             cls = "ix" if n % 5 == 0 else "c"
             paths.append(f'<path class="{cls}" d="{"".join(d)}"/>')
+    return f'<g stroke-linecap="round" stroke-linejoin="round">{"".join(paths)}</g>'
 
-    sx, sy = summit
-    lines = f'<g stroke-linecap="round" stroke-linejoin="round">{"".join(paths)}</g>'
+
+def svg(size, style, lines):
+    w, h = size
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" fill="none">\n'
+            f'<style>{style}</style>\n{lines}\n</svg>\n')
+
+
+def summit(size, x, y, reach=45):
+    """The highest point near (x, y): neighbouring hills and the ripples nudge
+    each peak a little away from where it was placed."""
+    height = height_fn(hills(size))
+    return max(((x + dx, y + dy) for dx in range(-reach, reach + 1, 3) for dy in range(-reach, reach + 1, 3)),
+               key=lambda p: height(*p))
+
+
+def places_html():
+    """The place names over the map, positioned as percentages of each version."""
+    ww, wh = WIDE
+    tw, th = TALL
+    rows = []
+    for name, href, _, major, wide, tall in PLACES:
+        (x, y), (mx, my) = summit(WIDE, *wide), summit(TALL, *tall)
+        pos = (f"--x:{100 * x / ww:.2f}%;--y:{100 * y / wh:.2f}%;"
+               f"--mx:{100 * mx / tw:.2f}%;--my:{100 * my / th:.2f}%")
+        cls = "place place-major" if major else "place"
+        rows.append(f'            <li class="{cls}" style="{pos}"><a href="{href}">{name}</a></li>')
+    return "\n".join(rows)
+
+
+def main():
     root = Path(__file__).resolve().parent.parent
+    on_paper = f".c{{stroke:{LINE};stroke-opacity:.55;stroke-width:1}}.ix{{stroke:{INDEX};stroke-opacity:.5;stroke-width:1.4}}"
+    on_blue = f".c{{stroke:{PAPER};stroke-opacity:.12;stroke-width:1}}.ix{{stroke:{PAPER};stroke-opacity:.26;stroke-width:1.4}}"
 
-    # Behind the title: faint ink lines, blue index lines, and a pin on the summit
-    hero = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" fill="none">
-<style>
-.c{{stroke:{INK};stroke-opacity:.17;stroke-width:1}}
-.ix{{stroke:{BLUE};stroke-opacity:.45;stroke-width:1.5}}
-.ring{{fill:none;stroke:{BLUE};stroke-width:1.6;transform-origin:{sx}px {sy}px;animation:ping 3.2s ease-out infinite}}
-@keyframes ping{{0%{{transform:scale(.4);opacity:.8}}100%{{transform:scale(2.8);opacity:0}}}}
-@media (prefers-reduced-motion:reduce){{.ring{{animation:none;opacity:0}}}}
-</style>
-{lines}
-<circle class="ring" cx="{sx}" cy="{sy}" r="10"/>
-<circle cx="{sx}" cy="{sy}" r="7" fill="{BLUE}"/>
-<circle cx="{sx}" cy="{sy}" r="2.6" fill="#f6f2ea"/>
-</svg>
-'''
-    # On the ink-blue contact block: the same map in paper colour, no pin
-    contact = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" fill="none">
-<style>.c{{stroke:{PAPER};stroke-opacity:.12;stroke-width:1}}.ix{{stroke:{PAPER};stroke-opacity:.26;stroke-width:1.5}}</style>
-{lines}
-</svg>
-'''
-    for name, svg in (("hero-contours.svg", hero), ("contact-contours.svg", contact)):
-        (root / name).write_text(svg)
-        print(f"wrote {name}: {len(svg) / 1024:.0f} KB")
-    print(f"{len(paths)} contours, summit at {summit}")
+    wide = contours(WIDE)
+    files = {
+        "map-wide.svg": svg(WIDE, on_paper, wide),
+        "map-tall.svg": svg(TALL, on_paper, contours(TALL)),
+        "contact-contours.svg": svg(WIDE, on_blue, wide),
+    }
+    for name, text in files.items():
+        (root / name).write_text(text)
+        print(f"wrote {name}: {len(text) / 1024:.0f} KB")
+
+    index = root / "index.html"
+    html = index.read_text()
+    new, n = re.subn(r"(<!-- map:start -->).*?(\n[ \t]*<!-- map:end -->)",
+                     lambda m: m.group(1) + "\n" + places_html() + m.group(2), html, flags=re.S)
+    if n != 1:
+        raise SystemExit("index.html needs one <!-- map:start --> … <!-- map:end --> block")
+    index.write_text(new)
+    print(f"updated {len(PLACES)} place names in index.html")
 
 
 if __name__ == "__main__":

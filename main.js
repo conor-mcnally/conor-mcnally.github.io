@@ -68,7 +68,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
       repoEls.forEach((el) => {
         const iso = pushed[el.dataset.repo];
         if (!iso) return;
-        el.textContent = `updated ${ago(iso)}`;
+        el.textContent = `Updated ${ago(iso)}`;
         el.title = new Date(iso).toLocaleString();
       });
       releaseEls.forEach((el) => {

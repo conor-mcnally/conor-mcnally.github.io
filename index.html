@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Conor McNally · Projects</title>
   <meta name="description" content="Small, useful software: a voice journal that writes to Obsidian, a personal life dashboard, a website a pub owner can update without code, and a forest and a town in the terminal that grow as I code.">
-  <meta name="theme-color" content="#ede6da">
+  <meta name="theme-color" content="#e6e3db">
   <link rel="canonical" href="https://conor-mcnally.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://conor-mcnally.github.io/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Conor McNally: small, useful software. journalOS, LifeOS, White Horse Inn.">
+  <meta property="og:image:alt" content="Conor McNally: small, useful software. A contour map where each project is a hill: LifeOS, journalOS, White Horse Inn, Grove and Homestead.">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Structured data for search engines -->
@@ -31,8 +31,7 @@
     "sameAs": ["https://github.com/conor-mcnally"]
   }
   </script>
-  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -53,51 +52,72 @@
       </a>
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
-        <a href="#approach">Approach</a>
+        <a href="#approach">How I build</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-art" aria-hidden="true"><img src="hero-contours.svg" alt="" width="1000" height="800"></div>
-      <div class="wrap hero-inner">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Currently building</p>
-      <h1>I make small, useful software <em>for my own life,</em> and for the people around me.</h1>
-      <p class="lede">
-        A voice journal that writes itself into Obsidian. A dashboard for habits, health and money.
-        A website a pub owner can update without touching code. A forest and a little town in my
-        terminal that grow as I work. Each one solves a problem I or someone I know actually had.
-      </p>
-      <div class="hero-links">
-        <a class="btn btn-primary" href="#projects">See the projects</a>
-        <a class="btn" href="https://github.com/conor-mcnally" rel="me">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
+    <!-- Hero: a map where every project is a hill (drawn by scripts/contours.py) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-intro">
+        <h1 id="hero-title">I make small, useful software for my own life, and for the people around me.</h1>
+        <div class="hero-side">
+          <p class="lede">
+            A voice journal that writes itself into Obsidian. A dashboard for my day. A pub website
+            the owner runs without code. A forest and a town in my terminal that grow as I work.
+            Each one solves a problem that I, or someone I know, actually had.
+          </p>
+          <a class="text-link" href="https://github.com/conor-mcnally" rel="me">Everything's on GitHub</a>
+        </div>
       </div>
-      </div>
+
+      <figure class="map">
+        <div class="map-field">
+          <picture>
+            <source media="(max-width: 700px)" srcset="map-tall.svg">
+            <img src="map-wide.svg" alt="" width="1600" height="720">
+          </picture>
+          <ul class="places" aria-label="Projects on the map">
+            <!-- map:start -->
+            <li class="place place-major" style="--x:65.88%;--y:39.44%;--mx:65.38%;--my:29.42%"><a href="#lifeos">LifeOS</a></li>
+            <li class="place place-major" style="--x:34.62%;--y:50.42%;--mx:28.00%;--my:49.52%"><a href="#journalos">journalOS</a></li>
+            <li class="place place-major" style="--x:85.81%;--y:71.81%;--mx:69.25%;--my:73.46%"><a href="#white-horse">White Horse Inn</a></li>
+            <li class="place place-major" style="--x:13.06%;--y:31.53%;--mx:21.88%;--my:16.83%"><a href="#grove">Grove</a></li>
+            <li class="place place-major" style="--x:18.88%;--y:77.78%;--mx:22.00%;--my:83.94%"><a href="#homestead">Homestead</a></li>
+            <li class="place" style="--x:53.31%;--y:81.11%;--mx:44.62%;--my:93.56%"><a href="#spec-book">Spec Book</a></li>
+            <li class="place" style="--x:89.31%;--y:18.61%;--mx:77.25%;--my:14.90%"><a href="#ag47">Ag47</a></li>
+            <li class="place" style="--x:47.31%;--y:18.89%;--mx:50.75%;--my:9.23%"><a href="#hq">hq</a></li>
+            <li class="place" style="--x:70.62%;--y:85.56%;--mx:76.62%;--my:45.67%"><a href="#sites">sites</a></li>
+            <!-- map:end -->
+          </ul>
+        </div>
+        <figcaption class="wrap">Each hill is a project: the more I've worked on it, the bigger it is. Pick a name to read about it.</figcaption>
+      </figure>
     </section>
 
     <!-- Projects -->
     <section id="projects" class="projects wrap" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p class="mono muted">09 · most open source</p>
+        <p>Nine of them, and most are open source.</p>
       </div>
 
       <!-- journalOS -->
-      <article class="project">
-        <div class="project-text">
-          <div class="project-meta">
-            <span class="mono idx">01</span>
-            <span class="status status-live">In daily use</span>
-            <span class="updated mono" data-repo="journalOS"></span>
-          </div>
+      <article class="project" id="journalos">
+        <header class="project-head">
           <h3>journalOS</h3>
           <p class="tagline">Talk into your iPhone; a journal entry appears in Obsidian.</p>
+        </header>
+
+        <dl class="legend">
+          <div><dt>Status</dt><dd>In daily use <span class="updated" data-repo="journalOS"></span></dd></div>
+          <div><dt>Built with</dt><dd><ul class="stack"><li>Python 3.12</li><li>Groq Whisper</li><li>iOS Shortcuts</li><li>launchd</li><li>Obsidian</li><li>pytest and CI</li></ul></dd></div>
+          <div><dt>Links</dt><dd class="links"><a href="https://github.com/conor-mcnally/journalOS">Source on GitHub</a></dd></div>
+        </dl>
+
+        <div class="project-text">
           <p>
             I used to journal by talking to ChatGPT, copying what it wrote and pasting it into
             Apple Journal. It worked, but my entries were stuck in an app. Now I record a voice note
@@ -111,19 +131,13 @@
             <li><strong>Privacy first.</strong> Only the audio and transcript go to Groq, with Zero Data Retention on. Photos never leave my devices, and logs never contain what I said.</li>
             <li><strong>Can't damage the vault.</strong> It only ever creates new notes, and archives a recording only after its note is written and checked.</li>
           </ul>
-          <ul class="tags" aria-label="Built with">
-            <li>Python 3.12</li><li>Groq Whisper</li><li>iOS Shortcuts</li><li>launchd</li><li>Obsidian</li><li>pytest + CI</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/conor-mcnally/journalOS">Source on GitHub <span aria-hidden="true">→</span></a>
-          </div>
         </div>
 
         <figure class="project-visual" aria-label="Example journal note in Obsidian">
           <div class="window note">
             <div class="window-bar">
               <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="mono window-title">Journal / 2026-12-06 00-41 Background test.md</span>
+              <span class="window-title">Journal / 2026-12-06 00-41 Background test.md</span>
             </div>
             <div class="note-body">
               <div class="props">
@@ -132,26 +146,35 @@
                 <div class="prop"><span>mood</span><b class="pill">calm</b></div>
                 <div class="prop"><span>location</span><b>Belfast, Northern Ireland</b></div>
                 <div class="prop"><span>weather</span><b>Clear, 4°C</b></div>
-                <div class="prop"><span>source</span><b class="mono">groq-whisper-large-v3-turbo</b></div>
+                <div class="prop"><span>source</span><b class="code">groq-whisper-large-v3-turbo</b></div>
               </div>
               <p class="note-title">Background test</p>
               <p class="note-text">I walked along the river and watched two swans chase a seagull away from the bridge.</p>
             </div>
           </div>
-          <figcaption class="mono">voice note → iCloud → Mac → Groq → vault</figcaption>
+          <figcaption>From a voice note on my phone to a note in my vault, through iCloud, my Mac and Groq.</figcaption>
         </figure>
       </article>
 
       <!-- LifeOS -->
-      <article class="project flip">
-        <div class="project-text">
-          <div class="project-meta">
-            <span class="mono idx">02</span>
-            <span class="status"><span data-release="lifeos">v1.2.0</span> · macOS &amp; Windows</span>
-            <span class="updated mono" data-repo="lifeos"></span>
-          </div>
+      <article class="project" id="lifeos">
+        <header class="project-head">
           <h3>LifeOS</h3>
           <p class="tagline">A personal dashboard for the desktop: habits, health, my day, tasks, goals, money and mood, filled in by Garmin, Strava and Spotify.</p>
+        </header>
+
+        <dl class="legend">
+          <div><dt>Status</dt><dd><span data-release="lifeos">v1.2.0</span> for macOS and Windows <span class="updated" data-repo="lifeos"></span></dd></div>
+          <div><dt>Built with</dt><dd><ul class="stack"><li>React</li><li>Vite</li><li>Tailwind</li><li>Electron</li><li>Express</li><li>Vitest</li><li>GitHub Actions</li></ul></dd></div>
+          <div><dt>Links</dt><dd class="links">
+            <a href="https://conor-mcnally.github.io/lifeos/">Product page</a>
+            <a href="https://conor-mcnally.github.io/lifeos/demo/">Live demo</a>
+            <a href="https://github.com/conor-mcnally/lifeos/releases/latest">Download</a>
+            <a href="https://github.com/conor-mcnally/lifeos">Source on GitHub</a>
+          </dd></div>
+        </dl>
+
+        <div class="project-text">
           <p>
             One screen for the things I check every day, edited in place and kept on my own computer,
             with no account and no server. It started as a React web app and is now a desktop app for
@@ -164,22 +187,13 @@
             <li><strong>Nineteen themes</strong>, from Paper to Skyrim to Starship, and every one is checked by the tests for readable contrast.</li>
             <li><strong>Open to contributions</strong> under the MIT licence. Every pull request is tested, built and opened as a packaged app on Mac and Windows before it can merge.</li>
           </ul>
-          <ul class="tags" aria-label="Built with">
-            <li>React</li><li>Vite</li><li>Tailwind</li><li>Electron</li><li>Express</li><li>Vitest</li><li>GitHub Actions</li>
-          </ul>
-          <div class="links">
-            <a href="https://conor-mcnally.github.io/lifeos/">Product page <span aria-hidden="true">→</span></a>
-            <a href="https://conor-mcnally.github.io/lifeos/demo/">Live demo <span aria-hidden="true">→</span></a>
-            <a href="https://github.com/conor-mcnally/lifeos/releases/latest">Download <span aria-hidden="true">→</span></a>
-            <a href="https://github.com/conor-mcnally/lifeos">Source on GitHub <span aria-hidden="true">→</span></a>
-          </div>
         </div>
 
         <figure class="project-visual" aria-label="Sketch of the LifeOS dashboard">
           <div class="window dash">
             <div class="window-bar">
               <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="mono window-title">LifeOS</span>
+              <span class="window-title">LifeOS</span>
             </div>
             <div class="dash-body">
               <div class="glance">
@@ -196,7 +210,7 @@
                   <div class="habit"><span>🦉 Duolingo</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
                 </div>
                 <div class="tile">
-                  <p class="tile-h">Sleep · 7 days</p>
+                  <p class="tile-h">Sleep this week</p>
                   <div class="bars" aria-hidden="true">
                     <i style="--h:62%"></i><i style="--h:78%"></i><i style="--h:55%"></i><i style="--h:84%"></i><i style="--h:71%"></i><i style="--h:90%"></i><i style="--h:84%"></i>
                   </div>
@@ -215,24 +229,31 @@
               </div>
             </div>
           </div>
-          <figcaption class="mono">illustration · sample data</figcaption>
+          <figcaption>A sketch of the dashboard, with made-up data.</figcaption>
         </figure>
       </article>
 
       <!-- White Horse -->
-      <article class="project">
-        <div class="project-text">
-          <div class="project-meta">
-            <span class="mono idx">03</span>
-            <span class="status status-wip">Concept · awaiting owner sign-off</span>
-            <span class="updated mono" data-repo="white-horse-inn"></span>
-          </div>
-          <h3>White Horse Inn redesign</h3>
+      <article class="project" id="white-horse">
+        <header class="project-head">
+          <h3>White Horse Inn</h3>
           <p class="tagline">A new website for a village pub in Saintfield, Co Down, that the owner can run without me.</p>
+        </header>
+
+        <dl class="legend">
+          <div><dt>Status</dt><dd>A concept, waiting for the owner's sign-off <span class="updated" data-repo="white-horse-inn"></span></dd></div>
+          <div><dt>Built with</dt><dd><ul class="stack"><li>Python</li><li>HTML and CSS</li><li>Pages CMS</li><li>GitHub Actions</li><li>GitHub Pages</li></ul></dd></div>
+          <div><dt>Links</dt><dd class="links">
+            <a href="https://conor-mcnally.github.io/white-horse-inn/">View the concept</a>
+            <a href="https://github.com/conor-mcnally/white-horse-inn">Source on GitHub</a>
+          </dd></div>
+        </dl>
+
+        <div class="project-text">
           <p>
             The brief was really about maintenance: menus, offers and opening hours change all the
             time, and the owner shouldn't need a developer, or a Squarespace bill, to change them.
-            They sign in at <span class="mono">/admin</span> with an email address, edit a form, and the
+            They sign in at <code>/admin</code> with an email address, edit a form, and the
             site rebuilds and goes live a minute or two later.
           </p>
           <ul class="points">
@@ -241,20 +262,13 @@
             <li><strong>Reads the drinks list for you.</strong> When the owner uploads a new No.55 cocktail list as a PDF, a workflow reads the cocktails out of it (bold names, italic ingredients, prices) and puts them on the page as text, with no AI or paid service. If a PDF doesn't fit the usual design, nothing changes and the run is flagged.</li>
             <li><strong>Honest preview.</strong> Preview builds carry a "concept, not the official site" strip and aren't indexed by search engines.</li>
           </ul>
-          <ul class="tags" aria-label="Built with">
-            <li>Python</li><li>HTML &amp; CSS</li><li>Pages CMS</li><li>GitHub Actions</li><li>GitHub Pages</li>
-          </ul>
-          <div class="links">
-            <a href="https://conor-mcnally.github.io/white-horse-inn/">View the concept <span aria-hidden="true">→</span></a>
-            <a href="https://github.com/conor-mcnally/white-horse-inn">Source on GitHub <span aria-hidden="true">→</span></a>
-          </div>
         </div>
 
         <figure class="project-visual" aria-label="Sketch of the White Horse Inn concept site">
           <div class="window site">
             <div class="window-bar">
               <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="mono window-title">whitehorsesaintfield.com</span>
+              <span class="window-title">whitehorsesaintfield.com</span>
             </div>
             <div class="site-body">
               <div class="site-strip">Concept redesign: not the official website</div>
@@ -265,28 +279,32 @@
                 <span class="site-btn">View our menus →</span>
               </div>
               <div class="site-cms">
-                <span class="mono">/admin</span>
+                <span class="code">/admin</span>
                 <div class="cms-row"><span>Opening hours</span><b>Save</b></div>
               </div>
             </div>
           </div>
-          <figcaption class="mono">owner edits → commit → Actions build → live</figcaption>
+          <figcaption>The owner edits a form, and GitHub Actions rebuilds the site and puts it live.</figcaption>
         </figure>
       </article>
 
       <!-- Grove -->
-      <article class="project flip">
-        <div class="project-text">
-          <div class="project-meta">
-            <span class="mono idx">04</span>
-            <span class="status status-live">Growing</span>
-            <span class="updated mono" data-repo="grove"></span>
-          </div>
+      <article class="project" id="grove">
+        <header class="project-head">
           <h3>Grove</h3>
           <p class="tagline">A forest in your terminal. Every project is a tree that grows as you work on it.</p>
+        </header>
+
+        <dl class="legend">
+          <div><dt>Status</dt><dd>Growing <span class="updated" data-repo="grove"></span></dd></div>
+          <div><dt>Built with</dt><dd><ul class="stack"><li>Node.js</li><li>ANSI terminal art</li><li>Zero dependencies</li><li>node:test</li></ul></dd></div>
+          <div><dt>Links</dt><dd class="links"><a href="https://github.com/conor-mcnally/grove">Source on GitHub</a></dd></div>
+        </dl>
+
+        <div class="project-text">
           <p>
             I wanted to <em>see</em> what I'd been working on, not read another list. Grove looks at my
-            git history and my Claude Code sessions and draws each project in <span class="mono">~/code</span>
+            git history and my Claude Code sessions and draws each project in <code>~/code</code>
             as a tree: a seed for something I started last night, an ancient birch for LifeOS. Folders of
             projects, like my websites, become paths through the forest.
           </p>
@@ -295,19 +313,13 @@
             <li><strong>Lives in real time.</strong> It follows the actual season and time of day: snow in winter, owls and fireflies at night.</li>
             <li><strong>Only ever reads.</strong> No dependencies beyond Node 20, nothing written anywhere, and a test suite on Node's built-in runner.</li>
           </ul>
-          <ul class="tags" aria-label="Built with">
-            <li>Node.js</li><li>ANSI terminal art</li><li>Zero dependencies</li><li>node:test</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/conor-mcnally/grove">Source on GitHub <span aria-hidden="true">→</span></a>
-          </div>
         </div>
 
         <figure class="project-visual" aria-label="Grove in a terminal on a winter night: an ancient birch for LifeOS and a pine for journalOS">
           <div class="window term">
             <div class="window-bar">
               <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="mono window-title">~/code · grove still</span>
+              <span class="window-title">~/code · grove still</span>
             </div>
 <pre class="term-body grove-art" aria-hidden="true">  <b>The Grove</b>  <span class="dim">winter night · 9 projects</span>
 
@@ -329,22 +341,26 @@
   <span class="dim">Birch · ancient              Pine · tree</span>
 <span class="dim">11 sessions · 123 commits  6 sessions · 55 commits</span></pre>
           </div>
-          <figcaption class="mono">git history + Claude Code sessions → trees</figcaption>
+          <figcaption>Git history and Claude Code sessions, drawn as trees.</figcaption>
         </figure>
       </article>
 
       <!-- Homestead -->
-      <article class="project">
-        <div class="project-text">
-          <div class="project-meta">
-            <span class="mono idx">05</span>
-            <span class="status status-live">Newly founded</span>
-            <span class="updated mono" data-repo="homestead"></span>
-          </div>
+      <article class="project" id="homestead">
+        <header class="project-head">
           <h3>Homestead</h3>
           <p class="tagline">Your projects as a little town in the terminal, with settlers, seasons and a memory.</p>
+        </header>
+
+        <dl class="legend">
+          <div><dt>Status</dt><dd>Newly founded <span class="updated" data-repo="homestead"></span></dd></div>
+          <div><dt>Built with</dt><dd><ul class="stack"><li>Node.js</li><li>Terminal UI</li><li>Zero dependencies</li><li>node:test</li></ul></dd></div>
+          <div><dt>Links</dt><dd class="links"><a href="https://github.com/conor-mcnally/homestead">Source on GitHub</a></dd></div>
+        </dl>
+
+        <div class="project-text">
           <p>
-            Grove's bigger sibling. Every project in <span class="mono">~/code</span> is a building that
+            Grove's bigger sibling. Every project in <code>~/code</code> is a building that
             grows as I work on it, from a staked plot to a tent, a hut, a cottage, a workshop, a hall and
             finally a keep. Claude Code sessions bring settlers to live there, and the town remembers
             what changed while I was away.
@@ -354,19 +370,13 @@
             <li><strong>It remembers.</strong> Each visit opens with what happened while you were away, and the noticeboard in the square keeps the town's whole history. A release flies a banner by the door; reaching 1.0 puts up a statue.</li>
             <li><strong>A place to walk around.</strong> Drag or use the arrow keys, click anything to see what it is, and tab from building to building. Real seasons and time of day, with lamps in the windows after dark.</li>
           </ul>
-          <ul class="tags" aria-label="Built with">
-            <li>Node.js</li><li>Terminal UI</li><li>Zero dependencies</li><li>node:test</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/conor-mcnally/homestead">Source on GitHub <span aria-hidden="true">→</span></a>
-          </div>
         </div>
 
         <figure class="project-visual" aria-label="Homestead in a terminal on a winter night: the journalOS workshop, the LifeOS hall, a hut for Grove and a staked plot for Homestead around the town square">
           <div class="window term">
             <div class="window-bar">
               <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="mono window-title">~/code · homestead still</span>
+              <span class="window-title">~/code · homestead still</span>
             </div>
 <pre class="term-body town-art" aria-hidden="true">  <b>Homestead</b>  <span class="dim">winter night · around the square</span>
 
@@ -388,24 +398,19 @@
 <span class="pn">♣♣♣♣</span>        <span class="flag">⚑</span><span class="bld">╚════'════╝</span>                             <span class="pn">♠♣♠♠♣</span>
 <span class="pn">♣♠♠♣</span>         <span class="snow">.</span>     <span class="snow">.</span> <span class="snow">·</span>  <span class="snow">.</span>           <span class="snow">.</span>                  <span class="pn">♣♣♣</span></pre>
           </div>
-          <figcaption class="mono">commits + sessions → buildings and settlers</figcaption>
+          <figcaption>Commits and coding sessions become buildings and settlers.</figcaption>
         </figure>
       </article>
 
       <!-- Smaller things -->
       <div class="minis-head">
         <h3>Smaller things</h3>
-        <p class="muted">A bar cheat sheet, a company site and two terminal tools I use every day.</p>
+        <p>A bar cheat sheet, a company site and two terminal tools I use every day.</p>
       </div>
       <div class="minis">
-        <article class="mini">
-          <div class="project-meta">
-            <span class="mono idx">06</span>
-            <span class="status status-live">In use behind the bar</span>
-            <span class="updated mono" data-repo="spec-book"></span>
-          </div>
+        <article class="mini" id="spec-book">
           <h4>Spec Book</h4>
-          <p class="tagline">A pocket cocktail cheat sheet for No.55.</p>
+          <p class="tagline">A pocket cocktail cheat sheet for No.55. In use behind the bar. <span class="updated" data-repo="spec-book"></span></p>
           <div class="mini-visual spec-tile" aria-hidden="true">
             <div class="spec-top"><b>Spec Book</b><span>42 drinks</span></div>
             <div class="spec-search">Search a drink or ingredient</div>
@@ -413,42 +418,29 @@
             <div class="spec-row"><i style="--c:#7cb342">🍏</i><span><b>Apple &amp; Elderflower Daiquiri</b>25 St-Germain · 25 rum · 25 lime</span><em>Coupe</em></div>
           </div>
           <p>Every drink on the No.55 menu plus the classics people ask for off it, searchable by name or ingredient, with glass, ice, garnish, method and measures. It's saved to my phone's home screen and works offline, so it's there on a busy night with no signal.</p>
-          <ul class="tags" aria-label="Built with">
-            <li>HTML &amp; JS</li><li>Service worker</li><li>Offline web app</li>
-          </ul>
+          <p class="stack-line">Built with HTML and JavaScript, as an offline web app with a service worker.</p>
           <div class="links">
-            <a href="https://conor-mcnally.github.io/spec-book/">Open it <span aria-hidden="true">→</span></a>
-            <a href="https://github.com/conor-mcnally/spec-book">Source <span aria-hidden="true">→</span></a>
+            <a href="https://conor-mcnally.github.io/spec-book/">Open Spec Book</a>
+            <a href="https://github.com/conor-mcnally/spec-book">Source</a>
           </div>
         </article>
 
-        <article class="mini">
-          <div class="project-meta">
-            <span class="mono idx">07</span>
-            <span class="status status-live">Live</span>
-            <span class="updated mono" data-repo="ag47"></span>
-          </div>
+        <article class="mini" id="ag47">
           <h4>Ag47</h4>
-          <p class="tagline">The website for the software studio I'm starting.</p>
+          <p class="tagline">The website for the software studio I'm starting. <span class="updated" data-repo="ag47"></span></p>
           <div class="mini-visual ag47-tile" aria-hidden="true">
             <div class="ag-el"><span class="ag-n">47</span><span class="ag-sym">Ag</span><span class="ag-name">Silver</span></div>
             <p>Useful software, <br>built properly.</p>
           </div>
           <p>A studio with its own products, starting with LifeOS, and websites, apps and automation for businesses. White and silver to match the name (silver is element 47), and one script renames the whole thing, repo and address included, once the name is final.</p>
-          <ul class="tags" aria-label="Built with">
-            <li>HTML &amp; CSS</li><li>GitHub Actions</li><li>Bash</li>
-          </ul>
+          <p class="stack-line">Built with HTML and CSS, GitHub Actions and Bash.</p>
           <div class="links">
-            <a href="https://conor-mcnally.github.io/ag47/">Visit the site <span aria-hidden="true">→</span></a>
-            <a href="https://github.com/conor-mcnally/ag47">Source <span aria-hidden="true">→</span></a>
+            <a href="https://conor-mcnally.github.io/ag47/">Visit the site</a>
+            <a href="https://github.com/conor-mcnally/ag47">Source</a>
           </div>
         </article>
 
-        <article class="mini">
-          <div class="project-meta">
-            <span class="mono idx">08</span>
-            <span class="status">Terminal tool</span>
-          </div>
+        <article class="mini" id="hq">
           <h4>hq</h4>
           <p class="tagline">One command for everything I've set up on my Mac.</p>
 <pre class="mini-visual term-body" aria-hidden="true"><b>🏰 hq</b>  <span class="dim">2 tools · 3 apps · 3 helpers</span>
@@ -460,19 +452,13 @@
 🎙️ journalOS  <span class="ok">● watcher</span>
 🌞 lifeOS     <span class="dim">$ lifeos</span></pre>
           <p>Every project, background job, running dev server and shell shortcut in one searchable picker. Start, tail, restart or stop any of them, and it notices on its own when something's new, stopped or broken.</p>
-          <ul class="tags" aria-label="Built with">
-            <li>Python</li><li>uv</li><li>Rich</li><li>fzf</li><li>launchd</li>
-          </ul>
+          <p class="stack-line">Built with Python, uv, Rich, fzf and launchd.</p>
           <div class="links">
-            <a href="https://github.com/conor-mcnally/hq">Source <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/conor-mcnally/hq">Source</a>
           </div>
         </article>
 
-        <article class="mini">
-          <div class="project-meta">
-            <span class="mono idx">09</span>
-            <span class="status">Terminal tool</span>
-          </div>
+        <article class="mini" id="sites">
           <h4>sites</h4>
           <p class="tagline">A tiny Kubernetes-style monitor for every site I host.</p>
 <pre class="mini-visual term-body" aria-hidden="true"><b>SITES</b>  <span class="ok">● all up</span>
@@ -483,9 +469,7 @@ ag47             <span class="ok">● up</span>    88  <span class="ok">✓</spa
 home             <span class="ok">● up</span>    64  <span class="ok">✓</span> 9
 <span class="dim">just now  white-horse-inn · deployed</span></pre>
           <p>Probes every GitHub Pages site on my account, retries before calling one down, and sends a Mac notification when it goes down and comes back. Also checks links, deploys and visitor counts, redeploys with one key, and keeps watch in the background when the dashboard's closed.</p>
-          <ul class="tags" aria-label="Built with">
-            <li>Python</li><li>httpx</li><li>Rich</li><li>gh CLI</li><li>launchd</li>
-          </ul>
+          <p class="stack-line">Built with Python, httpx, Rich, the gh CLI and launchd.</p>
         </article>
       </div>
     </section>
@@ -495,51 +479,48 @@ home             <span class="ok">● up</span>    64  <span class="ok">✓</spa
       <div class="section-head">
         <h2 id="approach-title">How I build</h2>
       </div>
-      <div class="principles">
-        <div class="principle">
-          <span class="mono idx">a</span>
+      <ul class="principles">
+        <li>
           <h3>You own your data</h3>
           <p>Journal entries are plain Markdown in my own vault. LifeOS exports everything as a JSON backup. Nothing is locked in an app.</p>
-        </div>
-        <div class="principle">
-          <span class="mono idx">b</span>
+        </li>
+        <li>
           <h3>Small and boring on purpose</h3>
           <p>journalOS installs in about 20 MB. The pub site has no dependencies at all. Fewer moving parts means fewer things to break.</p>
-        </div>
-        <div class="principle">
-          <span class="mono idx">c</span>
+        </li>
+        <li>
           <h3>Written for the person using it</h3>
           <p>Step-by-step install guides, an owner's guide in plain English, and errors that say what to do next.</p>
-        </div>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <!-- Contact -->
     <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="contact-art" aria-hidden="true"><img src="contact-contours.svg" alt="" width="1000" height="800" loading="lazy"></div>
+      <div class="contact-art" aria-hidden="true"><img src="contact-contours.svg" alt="" width="1600" height="720" loading="lazy"></div>
       <div class="wrap contact-inner">
-      <h2 id="contact-title">Say hello</h2>
-      <p class="lede">Want something similar built, or have a question about one of these? Send me an email, or find me on GitHub.</p>
-      <div class="hero-links">
-        <a class="btn btn-primary" id="email" data-user="conor.mcnally01" data-domain="gmail.com" href="#contact">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M2 3.5h12v9H2zM2 4l6 4.8L14 4"/></svg>
-          <span id="email-text">conor.mcnally01 [at] gmail [dot] com</span>
-        </a>
-        <button class="btn" id="copy-email" type="button" hidden>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M5.5 5.5V3a1 1 0 0 1 1-1H13a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-2.5M3 5.5h6.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/></svg>
-          <span>Copy email</span>
-        </button>
-        <a class="btn" href="https://github.com/conor-mcnally" rel="me">github.com/conor-mcnally</a>
-      </div>
-      <p class="copied mono" id="copied" role="status" aria-live="polite"></p>
+        <h2 id="contact-title">Say hello</h2>
+        <p class="lede">Want something similar built, or have a question about one of these? Send me an email, or find me on GitHub.</p>
+        <div class="hero-links">
+          <a class="btn btn-primary" id="email" data-user="conor.mcnally01" data-domain="gmail.com" href="#contact">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M2 3.5h12v9H2zM2 4l6 4.8L14 4"/></svg>
+            <span id="email-text">conor.mcnally01 [at] gmail [dot] com</span>
+          </a>
+          <button class="btn" id="copy-email" type="button" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M5.5 5.5V3a1 1 0 0 1 1-1H13a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-2.5M3 5.5h6.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/></svg>
+            <span>Copy email</span>
+          </button>
+          <a class="btn" href="https://github.com/conor-mcnally" rel="me">github.com/conor-mcnally</a>
+        </div>
+        <p class="copied" id="copied" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
 
   <footer class="footer wrap">
-    <span class="mono muted">© <span id="year">2026</span> Conor McNally</span>
-    <span class="mono muted">Yes, I can even fix your printer</span>
-    <span class="mono muted">Handmade HTML &amp; CSS</span>
+    <span>© <span id="year">2026</span> Conor McNally</span>
+    <span>Yes, I can even fix your printer</span>
+    <span>Handmade HTML and CSS</span>
   </footer>
 
   <script src="main.js" defer></script>
