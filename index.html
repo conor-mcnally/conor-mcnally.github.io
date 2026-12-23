@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Conor McNally · Projects</title>
-  <meta name="description" content="Small, useful software: a voice journal that writes to Obsidian, a personal life dashboard, a website a pub owner can update without code, and a forest in the terminal that grows as I code.">
+  <meta name="description" content="Small, useful software: a voice journal that writes to Obsidian, a personal life dashboard, a website a pub owner can update without code, and a forest and a town in the terminal that grow as I code.">
   <meta name="theme-color" content="#ede6da">
   <link rel="canonical" href="https://conor-mcnally.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -68,8 +68,8 @@
       <h1>I make small, useful software <em>for my own life,</em> and for the people around me.</h1>
       <p class="lede">
         A voice journal that writes itself into Obsidian. A dashboard for habits, health and money.
-        A website a pub owner can update without touching code. A forest in my terminal that grows
-        as I work. Each one solves a problem I or someone I know actually had.
+        A website a pub owner can update without touching code. A forest and a little town in my
+        terminal that grow as I work. Each one solves a problem I or someone I know actually had.
       </p>
       <div class="hero-links">
         <a class="btn btn-primary" href="#projects">See the projects</a>
@@ -85,7 +85,7 @@
     <section id="projects" class="projects wrap" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p class="mono muted">07 · most open source</p>
+        <p class="mono muted">09 · most open source</p>
       </div>
 
       <!-- journalOS -->
@@ -161,7 +161,7 @@
           <ul class="points">
             <li><strong>Pulls in real data.</strong> Garmin sleep and health, Strava runs and rides, Spotify listening, calendars over CalDAV, weather from Open-Meteo, and Duolingo and Chess.com streaks. Habits can tick themselves and goals fill in from Strava.</li>
             <li><strong>A weekly review with insights</strong> that look across your history for patterns, like which habits or bedtimes go with better sleep.</li>
-            <li><strong>Ten themes</strong>, from Paper to Skyrim to Starship, and every one is checked by the tests for readable contrast.</li>
+            <li><strong>Nineteen themes</strong>, from Paper to Skyrim to Starship, and every one is checked by the tests for readable contrast.</li>
             <li><strong>Open to contributions</strong> under the MIT licence. Every pull request is tested, built and opened as a packaged app on Mac and Windows before it can merge.</li>
           </ul>
           <ul class="tags" aria-label="Built with">
@@ -279,7 +279,7 @@
         <div class="project-text">
           <div class="project-meta">
             <span class="mono idx">04</span>
-            <span class="status status-live">Just planted</span>
+            <span class="status status-live">Growing</span>
             <span class="updated mono" data-repo="grove"></span>
           </div>
           <h3>Grove</h3>
@@ -333,15 +333,98 @@
         </figure>
       </article>
 
+      <!-- Homestead -->
+      <article class="project">
+        <div class="project-text">
+          <div class="project-meta">
+            <span class="mono idx">05</span>
+            <span class="status status-live">Newly founded</span>
+            <span class="updated mono" data-repo="homestead"></span>
+          </div>
+          <h3>Homestead</h3>
+          <p class="tagline">Your projects as a little town in the terminal, with settlers, seasons and a memory.</p>
+          <p>
+            Grove's bigger sibling. Every project in <span class="mono">~/code</span> is a building that
+            grows as I work on it, from a staked plot to a tent, a hut, a cottage, a workshop, a hall and
+            finally a keep. Claude Code sessions bring settlers to live there, and the town remembers
+            what changed while I was away.
+          </p>
+          <ul class="points">
+            <li><strong>Settlers with a trade.</strong> One moves in for every three sessions, and what they're like comes from what Claude did there most: Builders edit, Scholars read, Tinkerers run commands. They work by day, meet in the square in the evening, and wander over to the projects their own sessions reached into.</li>
+            <li><strong>It remembers.</strong> Each visit opens with what happened while you were away, and the noticeboard in the square keeps the town's whole history. A release flies a banner by the door; reaching 1.0 puts up a statue.</li>
+            <li><strong>A place to walk around.</strong> Drag or use the arrow keys, click anything to see what it is, and tab from building to building. Real seasons and time of day, with lamps in the windows after dark.</li>
+          </ul>
+          <ul class="tags" aria-label="Built with">
+            <li>Node.js</li><li>Terminal UI</li><li>Zero dependencies</li><li>node:test</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/conor-mcnally/homestead">Source on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <figure class="project-visual" aria-label="Homestead in a terminal on a winter night: the journalOS workshop, the LifeOS hall, a hut for Grove and a staked plot for Homestead around the town square">
+          <div class="window term">
+            <div class="window-bar">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono window-title">~/code · homestead still</span>
+            </div>
+<pre class="term-body town-art" aria-hidden="true">  <b>Homestead</b>  <span class="dim">winter night · around the square</span>
+
+
+<span class="pn">♣♠♣♣♠</span>    <b>journalOS</b>                        <b>grove</b>       <span class="pn">♣♣♠♣</span>
+<span class="pn">♣♣♣♣</span>    <span class="bld">┏━━━━━▀━┓</span>                         <span class="bld">┌─▀─┐</span>        <span class="pn">♣♣♠</span>
+<span class="pn">♠♣♣♠♠♠</span>  <span class="bld">┃</span><span class="owl">¤</span> <span class="owl">≡</span>  <span class="snow">·</span><span class="owl">π</span><span class="bld">┃</span>    <span class="owl">¡</span><span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span><span class="owl">¡</span>      <span class="bld">│</span><span class="owl">¤</span><span class="snow">·</span><span class="owl">π</span><span class="bld">│</span>        <span class="pn">♣♠♠</span>
+<span class="pn">♣♣♠♣♣♣</span>  <span class="bld">▫</span> <span class="bld">╥</span>  <span class="snow">·</span><span class="bld">╥</span> <span class="bld">▫</span>    <span class="snow">·</span> <span class="dim">▤</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="dim">Ω</span> <span class="snow">·</span>      <span class="bld">│</span> <span class="owl">☺</span> <span class="bld">│</span>        <span class="pn">♣♠♣</span>
+<span class="pn">♣♠♠♠♣</span>   <span class="bld">┃</span>  <span class="owl">☺</span> <span class="snow">·</span>  <span class="bld">┃</span>    <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="dim">O</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span>      <span class="bld">└─'─┘</span><span class="dim">⚒</span>      <span class="pn">♣♣♠♠</span>
+<span class="pn">♠♣♣</span>     <span class="bld">┗━━━'━━━┛</span>    <span class="owl">¡</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="snow">·</span> <span class="owl">¡</span> <span class="snow">·</span>                 <span class="pn">♠♠♣</span>
+<span class="pn">♠♣♣♣♣</span>     <span class="snow">·.</span>                <span class="snow">.</span>                       <span class="pn">♣♠♣♣♠♣</span>
+<span class="pn">♠♣♣♠♣♣</span>      <span class="snow">·</span>                <span class="snow">.</span>                 <span class="snow">·</span>     <span class="pn">♠♣♣♣♣</span>
+<span class="pn">♣♠♣♠♠♣</span>        <b>lifeOS</b>                                <span class="pn">♣♠♣♠♣♠</span>
+<span class="pn">♣♣♣♠♠♣</span>       <span class="bld">╔═══════▀═╗</span>           <b>homestead</b>           <span class="pn">♣♠♠</span>
+<span class="pn">♣♠♣♠♣</span>        <span class="bld">║</span><span class="owl">¤</span> <span class="owl">≡</span><span class="snow">·</span><span class="owl">≡</span> <span class="owl">≡</span><span class="snow">·</span><span class="owl">π</span><span class="bld">║</span>             <span class="bld">┌</span> <span class="bld">┐</span>            <span class="pn">♣♣♣♣♠♣</span>
+<span class="pn">♣♣♣♠♣♣</span>       <span class="bld">║</span>  <span class="bld">╥</span> <span class="owl">☺</span><span class="snow">·</span><span class="bld">╥</span><span class="snow">··</span><span class="bld">║</span>     <span class="snow">.</span>        <span class="bld">■</span>                <span class="pn">♣♣♣</span>
+<span class="pn">♣♠♣♣</span>         <span class="bld">▫</span><span class="snow">·</span>  <span class="snow">··</span>    <span class="bld">▫</span>             <span class="bld">└</span> <span class="bld">┘</span><span class="dim">⚒</span>   <span class="you">@</span>       <span class="pn">♣♠♣♠♣♣</span>
+<span class="pn">♣♣♣♣♣♠</span>       <span class="bld">║</span>  <span class="owl">☺</span>      <span class="bld">║</span>    <span class="dim">Z</span>                         <span class="pn">♣♣♣♠</span>
+<span class="pn">♣♣♣♣</span>        <span class="flag">⚑</span><span class="bld">╚════'════╝</span>                             <span class="pn">♠♣♠♠♣</span>
+<span class="pn">♣♠♠♣</span>         <span class="snow">.</span>     <span class="snow">.</span> <span class="snow">·</span>  <span class="snow">.</span>           <span class="snow">.</span>                  <span class="pn">♣♣♣</span></pre>
+          </div>
+          <figcaption class="mono">commits + sessions → buildings and settlers</figcaption>
+        </figure>
+      </article>
+
       <!-- Smaller things -->
       <div class="minis-head">
         <h3>Smaller things</h3>
-        <p class="muted">A company site and two terminal tools I use every day.</p>
+        <p class="muted">A bar cheat sheet, a company site and two terminal tools I use every day.</p>
       </div>
       <div class="minis">
         <article class="mini">
           <div class="project-meta">
-            <span class="mono idx">05</span>
+            <span class="mono idx">06</span>
+            <span class="status status-live">In use behind the bar</span>
+            <span class="updated mono" data-repo="spec-book"></span>
+          </div>
+          <h4>Spec Book</h4>
+          <p class="tagline">A pocket cocktail cheat sheet for No.55.</p>
+          <div class="mini-visual spec-tile" aria-hidden="true">
+            <div class="spec-top"><b>Spec Book</b><span>42 drinks</span></div>
+            <div class="spec-search">Search a drink or ingredient</div>
+            <div class="spec-row"><i style="--c:#c39be0">🫐</i><span><b>Blackberry Bramble</b>35 gin · 15 mûre · 25 lemon · 15 sugar</span><em>Rocks</em></div>
+            <div class="spec-row"><i style="--c:#7cb342">🍏</i><span><b>Apple &amp; Elderflower Daiquiri</b>25 St-Germain · 25 rum · 25 lime</span><em>Coupe</em></div>
+          </div>
+          <p>Every drink on the No.55 menu plus the classics people ask for off it, searchable by name or ingredient, with glass, ice, garnish, method and measures. It's saved to my phone's home screen and works offline, so it's there on a busy night with no signal.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>HTML &amp; JS</li><li>Service worker</li><li>Offline web app</li>
+          </ul>
+          <div class="links">
+            <a href="https://conor-mcnally.github.io/spec-book/">Open it <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/conor-mcnally/spec-book">Source <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="mini">
+          <div class="project-meta">
+            <span class="mono idx">07</span>
             <span class="status status-live">Live</span>
             <span class="updated mono" data-repo="ag47"></span>
           </div>
@@ -363,7 +446,7 @@
 
         <article class="mini">
           <div class="project-meta">
-            <span class="mono idx">06</span>
+            <span class="mono idx">08</span>
             <span class="status">Terminal tool</span>
           </div>
           <h4>hq</h4>
@@ -380,11 +463,14 @@
           <ul class="tags" aria-label="Built with">
             <li>Python</li><li>uv</li><li>Rich</li><li>fzf</li><li>launchd</li>
           </ul>
+          <div class="links">
+            <a href="https://github.com/conor-mcnally/hq">Source <span aria-hidden="true">→</span></a>
+          </div>
         </article>
 
         <article class="mini">
           <div class="project-meta">
-            <span class="mono idx">07</span>
+            <span class="mono idx">09</span>
             <span class="status">Terminal tool</span>
           </div>
           <h4>sites</h4>
