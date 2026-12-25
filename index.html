@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://conor-mcnally.github.io/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Conor McNally: small, useful software. A contour map where each project is a hill: LifeOS, journalOS, White Horse Inn, Grove and Homestead.">
+  <meta property="og:image:alt" content="Conor McNally: small, useful software. A star chart where each project is a star, joined by lines: LifeOS, journalOS, White Horse Inn, Grove and Homestead.">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Structured data for search engines -->
@@ -59,7 +59,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero: a map where every project is a hill (drawn by scripts/contours.py) -->
+    <!-- Hero: a star chart where every project is a star (drawn by scripts/chart.py) -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-intro">
         <h1 id="hero-title">I make small, useful software for my own life, and for the people around me.</h1>
@@ -73,27 +73,31 @@
         </div>
       </div>
 
-      <figure class="map">
-        <div class="map-field">
+      <figure class="chart">
+        <div class="chart-field">
           <picture>
-            <source media="(max-width: 700px)" srcset="map-tall.svg">
-            <img src="map-wide.svg" alt="" width="1600" height="720">
+            <source media="(max-width: 700px)" srcset="chart-tall.svg">
+            <img src="chart-wide.svg" alt="" width="1600" height="720">
           </picture>
-          <ul class="places" aria-label="Projects on the map">
-            <!-- map:start -->
-            <li class="place place-major" style="--x:65.88%;--y:39.44%;--mx:65.38%;--my:29.42%"><a href="#lifeos">LifeOS</a></li>
-            <li class="place place-major" style="--x:34.62%;--y:50.42%;--mx:28.00%;--my:49.52%"><a href="#journalos">journalOS</a></li>
-            <li class="place place-major" style="--x:85.81%;--y:71.81%;--mx:69.25%;--my:73.46%"><a href="#white-horse">White Horse Inn</a></li>
-            <li class="place place-major" style="--x:13.06%;--y:31.53%;--mx:21.88%;--my:16.83%"><a href="#grove">Grove</a></li>
-            <li class="place place-major" style="--x:18.88%;--y:77.78%;--mx:22.00%;--my:83.94%"><a href="#homestead">Homestead</a></li>
-            <li class="place" style="--x:53.31%;--y:81.11%;--mx:44.62%;--my:93.56%"><a href="#spec-book">Spec Book</a></li>
-            <li class="place" style="--x:89.31%;--y:18.61%;--mx:77.25%;--my:14.90%"><a href="#ag47">Ag47</a></li>
-            <li class="place" style="--x:47.31%;--y:18.89%;--mx:50.75%;--my:9.23%"><a href="#hq">hq</a></li>
-            <li class="place" style="--x:70.62%;--y:85.56%;--mx:76.62%;--my:45.67%"><a href="#sites">sites</a></li>
-            <!-- map:end -->
+          <!-- links:start -->
+          <svg class="constellation constellation-wide" viewBox="0 0 1600 720" preserveAspectRatio="none" aria-hidden="true"><line data-a="grove" data-b="homestead" x1="230" y1="190" x2="310" y2="590" pathLength="1"/><line data-a="spec-book" data-b="white-horse" x1="1330" y1="690" x2="1420" y2="600" pathLength="1"/><line data-a="ag47" data-b="lifeos" x1="1450" y1="150" x2="1060" y2="260" pathLength="1"/><line data-a="hq" data-b="grove" x1="700" y1="120" x2="230" y2="190" pathLength="1"/><line data-a="hq" data-b="journalos" x1="700" y1="120" x2="560" y2="450" pathLength="1"/><line data-a="hq" data-b="lifeos" x1="700" y1="120" x2="1060" y2="260" pathLength="1"/><line data-a="hq" data-b="sites" x1="700" y1="120" x2="1240" y2="440" pathLength="1"/><line data-a="sites" data-b="white-horse" x1="1240" y1="440" x2="1420" y2="600" pathLength="1"/><line data-a="sites" data-b="lifeos" x1="1240" y1="440" x2="1060" y2="260" pathLength="1"/><line data-a="sites" data-b="ag47" x1="1240" y1="440" x2="1450" y2="150" pathLength="1"/></svg>
+          <svg class="constellation constellation-tall" viewBox="0 0 800 1040" preserveAspectRatio="none" aria-hidden="true"><line data-a="grove" data-b="homestead" x1="130" y1="180" x2="150" y2="905" pathLength="1"/><line data-a="spec-book" data-b="white-horse" x1="480" y1="985" x2="560" y2="815" pathLength="1"/><line data-a="ag47" data-b="lifeos" x1="665" y1="470" x2="560" y2="300" pathLength="1"/><line data-a="hq" data-b="grove" x1="360" y1="90" x2="130" y2="180" pathLength="1"/><line data-a="hq" data-b="journalos" x1="360" y1="90" x2="250" y2="520" pathLength="1"/><line data-a="hq" data-b="lifeos" x1="360" y1="90" x2="560" y2="300" pathLength="1"/><line data-a="hq" data-b="sites" x1="360" y1="90" x2="620" y2="630" pathLength="1"/><line data-a="sites" data-b="white-horse" x1="620" y1="630" x2="560" y2="815" pathLength="1"/><line data-a="sites" data-b="lifeos" x1="620" y1="630" x2="560" y2="300" pathLength="1"/><line data-a="sites" data-b="ag47" x1="620" y1="630" x2="665" y2="470" pathLength="1"/></svg>
+          <!-- links:end -->
+          <ul class="stars" aria-label="Projects on the chart">
+            <!-- chart:start -->
+            <li class="star side-r mside-r star-major" data-id="lifeos" style="--x:66.25%;--y:36.11%;--mx:70.00%;--my:28.85%;--m:1.00"><a href="#lifeos">LifeOS</a></li>
+            <li class="star side-r mside-r star-major" data-id="journalos" style="--x:35.00%;--y:62.50%;--mx:31.25%;--my:50.00%;--m:0.84"><a href="#journalos">journalOS</a></li>
+            <li class="star side-l mside-l star-major" data-id="white-horse" style="--x:88.75%;--y:83.33%;--mx:70.00%;--my:78.37%;--m:0.63"><a href="#white-horse">White Horse Inn</a></li>
+            <li class="star side-r mside-r star-major" data-id="grove" style="--x:14.38%;--y:26.39%;--mx:16.25%;--my:17.31%;--m:0.29"><a href="#grove">Grove</a></li>
+            <li class="star side-r mside-r star-major" data-id="homestead" style="--x:19.38%;--y:81.94%;--mx:18.75%;--my:87.02%;--m:0.23"><a href="#homestead">Homestead</a></li>
+            <li class="star side-l mside-l" data-id="spec-book" style="--x:83.12%;--y:95.83%;--mx:60.00%;--my:94.71%;--m:0.48"><a href="#spec-book">Spec Book</a></li>
+            <li class="star side-l mside-r" data-id="ag47" style="--x:90.62%;--y:20.83%;--mx:83.12%;--my:45.19%;--m:0.23"><a href="#ag47">Ag47</a></li>
+            <li class="star side-r mside-r" data-id="hq" style="--x:43.75%;--y:16.67%;--mx:45.00%;--my:8.65%;--m:0.14"><a href="#hq">hq</a></li>
+            <li class="star side-l mside-l" data-id="sites" style="--x:77.50%;--y:61.11%;--mx:77.50%;--my:60.58%;--m:0.14"><a href="#sites">sites</a></li>
+            <!-- chart:end -->
           </ul>
         </div>
-        <figcaption class="wrap">Each hill is a project: the more I've worked on it, the bigger it is. Pick a name to read about it.</figcaption>
+        <figcaption class="wrap">Each star is a project, bigger the more I've worked on it. Lines join projects that work together. Pick a name to read about it.</figcaption>
       </figure>
     </section>
 
@@ -105,7 +109,7 @@
       </div>
 
       <!-- journalOS -->
-      <article class="project" id="journalos">
+      <article class="project" id="journalos" style="--m:0.84">
         <header class="project-head">
           <h3>journalOS</h3>
           <p class="tagline">Talk into your iPhone; a journal entry appears in Obsidian.</p>
@@ -114,6 +118,7 @@
         <dl class="legend">
           <div><dt>Status</dt><dd>In daily use <span class="updated" data-repo="journalOS"></span></dd></div>
           <div><dt>Built with</dt><dd><ul class="stack"><li>Python 3.12</li><li>Groq Whisper</li><li>iOS Shortcuts</li><li>launchd</li><li>Obsidian</li><li>pytest and CI</li></ul></dd></div>
+          <div><dt>Linked to</dt><dd><ul class="linked"><li><a href="#hq">hq</a>, which watches its background agent</li></ul></dd></div>
           <div><dt>Links</dt><dd class="links"><a href="https://github.com/conor-mcnally/journalOS">Source on GitHub</a></dd></div>
         </dl>
 
@@ -157,7 +162,7 @@
       </article>
 
       <!-- LifeOS -->
-      <article class="project" id="lifeos">
+      <article class="project" id="lifeos" style="--m:1.00">
         <header class="project-head">
           <h3>LifeOS</h3>
           <p class="tagline">A personal dashboard for the desktop: habits, health, my day, tasks, goals, money and mood, filled in by Garmin, Strava and Spotify.</p>
@@ -166,6 +171,7 @@
         <dl class="legend">
           <div><dt>Status</dt><dd><span data-release="lifeos">v1.2.0</span> for macOS and Windows <span class="updated" data-repo="lifeos"></span></dd></div>
           <div><dt>Built with</dt><dd><ul class="stack"><li>React</li><li>Vite</li><li>Tailwind</li><li>Electron</li><li>Express</li><li>Vitest</li><li>GitHub Actions</li></ul></dd></div>
+          <div><dt>Linked to</dt><dd><ul class="linked"><li><a href="#ag47">Ag47</a>, the studio it belongs to</li><li><a href="#hq">hq</a>, which starts it</li><li><a href="#sites">sites</a>, which watches its pages</li></ul></dd></div>
           <div><dt>Links</dt><dd class="links">
             <a href="https://conor-mcnally.github.io/lifeos/">Product page</a>
             <a href="https://conor-mcnally.github.io/lifeos/demo/">Live demo</a>
@@ -234,7 +240,7 @@
       </article>
 
       <!-- White Horse -->
-      <article class="project" id="white-horse">
+      <article class="project" id="white-horse" style="--m:0.63">
         <header class="project-head">
           <h3>White Horse Inn</h3>
           <p class="tagline">A new website for a village pub in Saintfield, Co Down, that the owner can run without me.</p>
@@ -243,6 +249,7 @@
         <dl class="legend">
           <div><dt>Status</dt><dd>A concept, waiting for the owner's sign-off <span class="updated" data-repo="white-horse-inn"></span></dd></div>
           <div><dt>Built with</dt><dd><ul class="stack"><li>Python</li><li>HTML and CSS</li><li>Pages CMS</li><li>GitHub Actions</li><li>GitHub Pages</li></ul></dd></div>
+          <div><dt>Linked to</dt><dd><ul class="linked"><li><a href="#spec-book">Spec Book</a>, for its No.55 bar</li><li><a href="#sites">sites</a>, which watches it</li></ul></dd></div>
           <div><dt>Links</dt><dd class="links">
             <a href="https://conor-mcnally.github.io/white-horse-inn/">View the concept</a>
             <a href="https://github.com/conor-mcnally/white-horse-inn">Source on GitHub</a>
@@ -289,7 +296,7 @@
       </article>
 
       <!-- Grove -->
-      <article class="project" id="grove">
+      <article class="project" id="grove" style="--m:0.29">
         <header class="project-head">
           <h3>Grove</h3>
           <p class="tagline">A forest in your terminal. Every project is a tree that grows as you work on it.</p>
@@ -298,6 +305,7 @@
         <dl class="legend">
           <div><dt>Status</dt><dd>Growing <span class="updated" data-repo="grove"></span></dd></div>
           <div><dt>Built with</dt><dd><ul class="stack"><li>Node.js</li><li>ANSI terminal art</li><li>Zero dependencies</li><li>node:test</li></ul></dd></div>
+          <div><dt>Linked to</dt><dd><ul class="linked"><li><a href="#homestead">Homestead</a>, its bigger sibling</li><li><a href="#hq">hq</a>, which starts it</li></ul></dd></div>
           <div><dt>Links</dt><dd class="links"><a href="https://github.com/conor-mcnally/grove">Source on GitHub</a></dd></div>
         </dl>
 
@@ -346,7 +354,7 @@
       </article>
 
       <!-- Homestead -->
-      <article class="project" id="homestead">
+      <article class="project" id="homestead" style="--m:0.23">
         <header class="project-head">
           <h3>Homestead</h3>
           <p class="tagline">Your projects as a little town in the terminal, with settlers, seasons and a memory.</p>
@@ -355,6 +363,7 @@
         <dl class="legend">
           <div><dt>Status</dt><dd>Newly founded <span class="updated" data-repo="homestead"></span></dd></div>
           <div><dt>Built with</dt><dd><ul class="stack"><li>Node.js</li><li>Terminal UI</li><li>Zero dependencies</li><li>node:test</li></ul></dd></div>
+          <div><dt>Linked to</dt><dd><ul class="linked"><li><a href="#grove">Grove</a>, its smaller sibling</li></ul></dd></div>
           <div><dt>Links</dt><dd class="links"><a href="https://github.com/conor-mcnally/homestead">Source on GitHub</a></dd></div>
         </dl>
 
@@ -408,7 +417,7 @@
         <p>A bar cheat sheet, a company site and two terminal tools I use every day.</p>
       </div>
       <div class="minis">
-        <article class="mini" id="spec-book">
+        <article class="mini" id="spec-book" style="--m:0.48">
           <h4>Spec Book</h4>
           <p class="tagline">A pocket cocktail cheat sheet for No.55. In use behind the bar. <span class="updated" data-repo="spec-book"></span></p>
           <div class="mini-visual spec-tile" aria-hidden="true">
@@ -419,13 +428,14 @@
           </div>
           <p>Every drink on the No.55 menu plus the classics people ask for off it, searchable by name or ingredient, with glass, ice, garnish, method and measures. It's saved to my phone's home screen and works offline, so it's there on a busy night with no signal.</p>
           <p class="stack-line">Built with HTML and JavaScript, as an offline web app with a service worker.</p>
+          <p class="linked-line">Linked to <a href="#white-horse">White Horse Inn</a>: both are for its No.55 bar.</p>
           <div class="links">
             <a href="https://conor-mcnally.github.io/spec-book/">Open Spec Book</a>
             <a href="https://github.com/conor-mcnally/spec-book">Source</a>
           </div>
         </article>
 
-        <article class="mini" id="ag47">
+        <article class="mini" id="ag47" style="--m:0.23">
           <h4>Ag47</h4>
           <p class="tagline">The website for the software studio I'm starting. <span class="updated" data-repo="ag47"></span></p>
           <div class="mini-visual ag47-tile" aria-hidden="true">
@@ -434,13 +444,14 @@
           </div>
           <p>A studio with its own products, starting with LifeOS, and websites, apps and automation for businesses. White and silver to match the name (silver is element 47), and one script renames the whole thing, repo and address included, once the name is final.</p>
           <p class="stack-line">Built with HTML and CSS, GitHub Actions and Bash.</p>
+          <p class="linked-line">Linked to <a href="#lifeos">LifeOS</a>, its first product, and <a href="#sites">sites</a>, which watches it.</p>
           <div class="links">
             <a href="https://conor-mcnally.github.io/ag47/">Visit the site</a>
             <a href="https://github.com/conor-mcnally/ag47">Source</a>
           </div>
         </article>
 
-        <article class="mini" id="hq">
+        <article class="mini" id="hq" style="--m:0.14">
           <h4>hq</h4>
           <p class="tagline">One command for everything I've set up on my Mac.</p>
 <pre class="mini-visual term-body" aria-hidden="true"><b>🏰 hq</b>  <span class="dim">2 tools · 3 apps · 3 helpers</span>
@@ -453,12 +464,13 @@
 🌞 lifeOS     <span class="dim">$ lifeos</span></pre>
           <p>Every project, background job, running dev server and shell shortcut in one searchable picker. Start, tail, restart or stop any of them, and it notices on its own when something's new, stopped or broken.</p>
           <p class="stack-line">Built with Python, uv, Rich, fzf and launchd.</p>
+          <p class="linked-line">Starts <a href="#grove">Grove</a>, <a href="#journalos">journalOS</a>, <a href="#lifeos">LifeOS</a> and <a href="#sites">sites</a>.</p>
           <div class="links">
             <a href="https://github.com/conor-mcnally/hq">Source</a>
           </div>
         </article>
 
-        <article class="mini" id="sites">
+        <article class="mini" id="sites" style="--m:0.14">
           <h4>sites</h4>
           <p class="tagline">A tiny Kubernetes-style monitor for every site I host.</p>
 <pre class="mini-visual term-body" aria-hidden="true"><b>SITES</b>  <span class="ok">● all up</span>
@@ -470,6 +482,7 @@ home             <span class="ok">● up</span>    64  <span class="ok">✓</spa
 <span class="dim">just now  white-horse-inn · deployed</span></pre>
           <p>Probes every GitHub Pages site on my account, retries before calling one down, and sends a Mac notification when it goes down and comes back. Also checks links, deploys and visitor counts, redeploys with one key, and keeps watch in the background when the dashboard's closed.</p>
           <p class="stack-line">Built with Python, httpx, Rich, the gh CLI and launchd.</p>
+          <p class="linked-line">Watches <a href="#white-horse">White Horse Inn</a>, <a href="#lifeos">LifeOS</a> and <a href="#ag47">Ag47</a>; <a href="#hq">hq</a> starts it.</p>
         </article>
       </div>
     </section>
@@ -497,7 +510,7 @@ home             <span class="ok">● up</span>    64  <span class="ok">✓</spa
 
     <!-- Contact -->
     <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="contact-art" aria-hidden="true"><img src="contact-contours.svg" alt="" width="1600" height="720" loading="lazy"></div>
+      <div class="contact-art" aria-hidden="true"><img src="contact-mesh.svg" alt="" width="1600" height="720" loading="lazy"></div>
       <div class="wrap contact-inner">
         <h2 id="contact-title">Say hello</h2>
         <p class="lede">Want something similar built, or have a question about one of these? Send me an email, or find me on GitHub.</p>

@@ -35,7 +35,7 @@
   --ink-2: #434955;
   --muted: #5a606b;
 
-  --blue: #25437a;        /* ink blue: links, index contours, the contact block */
+  --blue: #25437a;        /* ink blue: links, stars and their lines, the contact block */
   --blue-2: #1c3462;
   --blue-tint: rgba(37, 67, 122, 0.09);
   --on-blue: #f3f1ec;
@@ -132,57 +132,90 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
 .lede { color: var(--ink-2); font-size: clamp(1.02rem, 1.25vw, 1.125rem); max-width: 34rem; }
 .hero-side .text-link { display: inline-block; margin-top: 1.1rem; }
 
-.map { margin: clamp(1rem, 3vw, 2rem) 0 0; }
-.map-field {
+.chart { margin: clamp(1rem, 3vw, 2rem) 0 0; }
+.chart-field {
   position: relative;
   width: min(100%, 1800px); margin-inline: auto;
   aspect-ratio: 1600 / 720;
 }
-.map-field img {
+.chart-field img {
   width: 100%; height: 100%;
-  /* fade the map into the paper at every edge */
+  /* fade the mesh into the paper at every edge */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 85%, transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 85%, transparent);
   mask-composite: intersect;
 }
-.map figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
+.chart figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
 
-.places { list-style: none; margin: 0; padding: 0; }
-/* Each name hangs under a trig point sitting on its hill's summit */
-.place {
+/* Constellation lines: each one joins two projects that work together */
+.constellation { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* widths are in chart units: the tall chart is shown at about half the scale */
+.constellation line {
+  --stroke: 1.75;
+  stroke: var(--blue); stroke-width: var(--stroke); stroke-opacity: .9;
+  transition: stroke-opacity .2s, stroke-width .2s;
+}
+.constellation-tall line { --stroke: 3.4; }
+.constellation-tall { display: none; }
+
+.stars { list-style: none; margin: 0; padding: 0; }
+/* Each star sits exactly on its point; its name hangs to one side */
+.star {
+  --d: calc(7px + var(--m) * 13px);  /* the dot's size, from the project's commits */
   position: absolute; left: var(--x); top: var(--y);
-  transform: translate(-50%, -6px);
+  width: 0; height: 0;
   white-space: nowrap;
 }
-.place a {
-  display: grid; justify-items: center; gap: .3rem;
+.star a {
+  position: absolute; top: 0; left: 0;
+  display: flex; align-items: center; gap: .55rem;
+  transform: translate(calc(var(--d) / -2), -50%);
+  padding: .2rem .25rem .2rem 0;
   text-decoration: none; color: var(--ink);
   font-size: clamp(.72rem, .95vw, .9rem); font-weight: 560; font-stretch: var(--wide); letter-spacing: .01em;
-  /* a paper halo so names read clearly over the contour lines */
+  /* a paper halo so names read clearly over the mesh */
   text-shadow: 0 0 2px var(--paper), 0 0 4px var(--paper), 0 0 8px var(--paper), 0 0 12px var(--paper);
   border-radius: 4px;
+  transition: color .15s;
 }
-.place-major a { font-size: clamp(.85rem, 1.3vw, 1.2rem); font-weight: 640; }
-.place a::before {
-  content: ""; width: 12px; height: 11px;
-  background: var(--ink);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  transition: background .15s, transform .15s;
+.star-major a { font-size: clamp(.85rem, 1.3vw, 1.2rem); font-weight: 640; }
+/* The star: a solid dot with a ring of paper, which cuts the lines that meet it, as on a printed star chart */
+.star a::before {
+  content: ""; flex: none;
+  width: var(--d); height: var(--d); border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px var(--paper);
+  transition: transform .15s, background .15s;
 }
-.place a:hover, .place a:focus-visible { color: var(--blue); }
-.place a:hover::before, .place a:focus-visible::before { background: var(--blue); transform: scale(1.35); }
+.star.side-l a { flex-direction: row-reverse; transform: translate(calc(-100% + var(--d) / 2), -50%); padding: .2rem 0 .2rem .25rem; }
+.star.side-b a { flex-direction: column; gap: .3rem; transform: translate(-50%, calc(var(--d) / -2)); padding: 0 .25rem .2rem; }
 
-/* One entrance: the lines settle in, then the trig points appear, biggest hill first */
+.star a:hover, .star a:focus-visible, .star.lit a { color: var(--blue); }
+.star a:hover::before, .star a:focus-visible::before { transform: scale(1.3); }
+
+/* Pointing at a star lights up its lines and the stars at their other ends */
+.chart-field[data-lit] .constellation line { stroke-opacity: .16; }
+.chart-field[data-lit] .constellation line.lit { stroke-opacity: 1; stroke-width: calc(var(--stroke) * 1.4); }
+.chart-field[data-lit] .star:not(.lit) a { color: var(--muted); }
+.chart-field[data-lit] .star:not(.lit) a::before { background: #8f9bae; }
+
+/* One entrance: the mesh surfaces, the lines draw between the stars, then the names appear */
 @media (prefers-reduced-motion: no-preference) {
-  .map-field img { animation: map-in 1.1s ease-out both; }
-  .place { animation: place-in .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.45s + var(--i, 0) * 90ms); }
-  .place:nth-child(2) { --i: 1; } .place:nth-child(3) { --i: 2; } .place:nth-child(4) { --i: 3; }
-  .place:nth-child(5) { --i: 4; } .place:nth-child(6) { --i: 5; } .place:nth-child(7) { --i: 6; }
-  .place:nth-child(8) { --i: 7; } .place:nth-child(9) { --i: 8; }
+  .chart-field img { animation: chart-in 1.2s ease-out both; }
+  .constellation line { animation: draw .9s cubic-bezier(.45, 0, .2, 1) backwards; animation-delay: calc(.35s + var(--i, 0) * 70ms); }
+  .constellation line:nth-child(2) { --i: 1; } .constellation line:nth-child(3) { --i: 2; } .constellation line:nth-child(4) { --i: 3; }
+  .constellation line:nth-child(5) { --i: 4; } .constellation line:nth-child(6) { --i: 5; } .constellation line:nth-child(7) { --i: 6; }
+  .constellation line:nth-child(8) { --i: 7; } .constellation line:nth-child(9) { --i: 8; } .constellation line:nth-child(10) { --i: 9; }
+  .star { animation: star-in .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.2s + var(--i, 0) * 80ms); }
+  .star:nth-child(2) { --i: 1; } .star:nth-child(3) { --i: 2; } .star:nth-child(4) { --i: 3; }
+  .star:nth-child(5) { --i: 4; } .star:nth-child(6) { --i: 5; } .star:nth-child(7) { --i: 6; }
+  .star:nth-child(8) { --i: 7; } .star:nth-child(9) { --i: 8; }
 }
-@keyframes map-in { from { opacity: 0; } }
-@keyframes place-in { from { opacity: 0; translate: 0 -8px; } }
+@keyframes chart-in { from { opacity: 0; } }
+/* the dashes only exist while drawing, so the lines end solid wherever pathLength is unsupported */
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes star-in { from { opacity: 0; scale: .6; } }
 
 /* ------------------------------------------------------------------
    Sections
@@ -201,6 +234,7 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
 .projects { padding-top: clamp(4.5rem, 10vw, 8rem); }
 
 .project {
+  position: relative;
   display: grid;
   grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 1.12fr);
   grid-template-areas:
@@ -211,6 +245,17 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
   border-top: 2px solid var(--ink);
 }
 .project > * { min-width: 0; }
+
+/* Every project's star from the chart sits on the left end of its rule, same size */
+.project::before, .mini::before {
+  --d: calc(7px + var(--m, 0) * 13px);
+  content: ""; position: absolute; left: 0; top: 0;
+  width: var(--d); height: var(--d); border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px var(--paper);
+  translate: 0 calc(-50% - 1px);
+}
+.mini::before { translate: 0 calc(-50% - .5px); }
 .project-head { grid-area: head; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
 .legend { grid-area: legend; }
 .project-text { grid-area: text; }
@@ -226,6 +271,24 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
 .stack { list-style: none; margin: 0; padding: 0; }
 .stack li { display: inline; }
 .stack li:not(:last-child)::after { content: ", "; }
+/* "Linked to": each project at the other end of one of its lines on the chart */
+.linked { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; color: var(--ink-2); }
+.linked li { position: relative; padding-left: 1.5rem; }
+/* a short line ending in a star */
+.linked li::before {
+  content: ""; position: absolute; left: 0; top: .72em;
+  width: 1rem; height: 1.4px; background: var(--blue);
+}
+.linked li::after {
+  content: ""; position: absolute; left: calc(1rem - 3px); top: calc(.72em - 2.3px);
+  width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+}
+.linked a, .linked-line a {
+  color: var(--ink); font-weight: 550;
+  text-decoration: underline; text-decoration-color: rgba(37, 67, 122, 0.45);
+  text-decoration-thickness: 1.5px; text-underline-offset: .22em;
+}
+.linked a:hover, .linked-line a:hover { color: var(--blue); text-decoration-color: var(--blue); }
 .updated { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
 .updated:empty { display: none; }
 
@@ -233,11 +296,11 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
 .project-text em { font-style: italic; }
 .points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .85rem; max-width: 38rem; }
 .points li { position: relative; padding-left: 1.35rem; color: var(--ink-2); font-size: .97rem; }
-/* small open triangles, like the trig points on the map */
+/* small open rings, like the pores where the lines meet on the chart */
 .points li::before {
-  content: ""; position: absolute; left: 0; top: .5em;
-  width: 9px; height: 8px; background: var(--blue);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: ""; position: absolute; left: 0; top: .52em;
+  width: 8px; height: 8px; border-radius: 50%;
+  border: 1.5px solid var(--blue);
 }
 .points strong { color: var(--ink); font-weight: 600; }
 
@@ -389,6 +452,7 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
   padding-bottom: clamp(2rem, 5vw, 4rem);
 }
 .mini {
+  position: relative;
   display: flex; flex-direction: column; min-width: 0;
   border-top: 1px solid var(--line-2);
   padding: 1.75rem 0 2.5rem;
@@ -398,6 +462,7 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
 .mini .tagline .updated { display: inline; margin: 0 0 0 .35rem; }
 .mini > p:not(.tagline) { color: var(--ink-2); font-size: .95rem; max-width: 36rem; }
 .mini .stack-line { margin-top: .8rem; color: var(--muted); font-size: .875rem; }
+.mini .linked-line { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
 .mini .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: auto; padding-top: 1.1rem; font-size: .94rem; }
 .mini-visual {
   margin-bottom: 1.25rem; border-radius: 8px; border: 1px solid var(--line);
@@ -479,7 +544,7 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
 /* ------------------------------------------------------------------
    Contact + footer
    ------------------------------------------------------------------ */
-/* A full-width ink-blue block to close the page, with the map lines again */
+/* A full-width ink-blue block to close the page, with the skin lines again */
 .contact {
   position: relative; overflow: hidden;
   padding: clamp(4.5rem, 10vw, 8rem) 0;
@@ -512,29 +577,32 @@ code, .code { font-family: var(--mono); font-size: 0.86em; }
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     grid-template-areas: "head head" "legend legend" "text visual";
   }
-  .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem var(--gutter); margin-bottom: 2rem; }
+  .legend { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem var(--gutter); margin-bottom: 2rem; }
 }
 @media (max-width: 880px) {
   .hero-intro { grid-template-columns: 1fr; gap: 1.5rem; }
   .project { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "text" "visual" "legend"; }
   .project-visual { margin-top: 2.25rem; }
   .legend { margin: 2rem 0 0; grid-template-columns: 1fr 1fr; }
-  .legend > div:last-child { grid-column: 1 / -1; }
   .legend .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
   .grove-art { font-size: clamp(7px, 2.4vw, 12.5px); }
   .town-art { font-size: clamp(6px, 2.1vw, 11.5px); }
   .principles { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (max-width: 700px) {
-  /* the tall version of the map, with the hills rearranged to fit a phone */
-  .map-field { aspect-ratio: 800 / 1040; }
-  .map-field img {
+  /* the tall version of the chart, with the stars rearranged to fit a phone */
+  .chart-field { aspect-ratio: 800 / 1040; }
+  .constellation-wide { display: none; }
+  .constellation-tall { display: block; }
+  .chart-field img {
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 6%, #000 92%, transparent);
     mask-image: linear-gradient(180deg, transparent, #000 6%, #000 92%, transparent);
   }
-  .place { left: var(--mx); top: var(--my); }
-  .place a { font-size: .8rem; }
-  .place-major a { font-size: 1rem; }
+  .star { left: var(--mx); top: var(--my); --d: calc(6px + var(--m) * 10px); }
+  .star a { font-size: .8rem; }
+  .star-major a { font-size: 1rem; }
+  .star.mside-r a { flex-direction: row; transform: translate(calc(var(--d) / -2), -50%); padding: .2rem .25rem .2rem 0; }
+  .star.mside-l a { flex-direction: row-reverse; transform: translate(calc(-100% + var(--d) / 2), -50%); padding: .2rem 0 .2rem .25rem; }
   .minis { grid-template-columns: minmax(0, 1fr); }
   .mini-visual { font-size: clamp(9px, 2.6vw, 11px); }
 }

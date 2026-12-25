@@ -78,3 +78,37 @@ document.getElementById("year").textContent = new Date().getFullYear();
     })
     .catch(() => {});
 })();
+
+// ---------------------------------------------------------------------------
+// Star chart: pointing at (or tabbing to) a project lights up its lines and
+// the projects they lead to.
+// ---------------------------------------------------------------------------
+(function chart() {
+  const field = document.querySelector(".chart-field");
+  if (!field) return;
+  const stars = field.querySelectorAll(".star");
+  const lines = field.querySelectorAll(".constellation line");
+
+  const light = (id) => {
+    const near = new Set([id]);
+    lines.forEach((l) => {
+      const on = l.dataset.a === id || l.dataset.b === id;
+      l.classList.toggle("lit", on);
+      if (on) near.add(l.dataset.a).add(l.dataset.b);
+    });
+    stars.forEach((s) => s.classList.toggle("lit", near.has(s.dataset.id)));
+    field.dataset.lit = id;
+  };
+  const clear = () => {
+    delete field.dataset.lit;
+    field.querySelectorAll(".lit").forEach((el) => el.classList.remove("lit"));
+  };
+
+  stars.forEach((s) => {
+    const a = s.querySelector("a");
+    a.addEventListener("pointerenter", () => light(s.dataset.id));
+    a.addEventListener("pointerleave", clear);
+    a.addEventListener("focus", () => light(s.dataset.id));
+    a.addEventListener("blur", clear);
+  });
+})();

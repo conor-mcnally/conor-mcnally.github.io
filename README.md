@@ -3,12 +3,12 @@
 Personal portfolio site, live at https://conor-mcnally.github.io/. Plain HTML, CSS and a little JavaScript, no build step.
 
 - `index.html` – the page
-- `styles.css` – stone paper, ink and ink-blue theme (colours are CSS variables near the top)
-- `main.js` – footer year, email + copy button, "updated …" details read from `github.json`
+- `styles.css` – stone paper, ink and ink-blue star-chart theme (colours are CSS variables near the top)
+- `main.js` – footer year, email + copy button, lighting up a star's lines on hover, "updated …" details read from `github.json`
 - `404.html` – page shown for any missing address
 - `fonts/` – self-hosted fonts (Archivo for everything, JetBrains Mono for the terminal pictures) and their licences
 - `og.png` – preview image shown when the link is shared
-- `map-wide.svg`, `map-tall.svg`, `contact-contours.svg` – the map of projects at the top (each hill is a project, sized by its commits; the tall one is for phones) and the lines on the contact block. `scripts/contours.py` draws them and writes the place names into `index.html`; edit `PLACES` there and re-run it
+- `chart-wide.svg`, `chart-tall.svg`, `contact-mesh.svg` – the star chart at the top and the lines on the contact block. Each project is a star sized by its commits, lines join projects that work together, and behind them is a fine mesh like the lines on the back of a hand (the tall version is for phones). `scripts/chart.py` draws the mesh and writes the stars and lines into `index.html`; edit `STARS` and `LINKS` there and re-run it. It warns if two lines would cross
 - `favicon.svg`, `robots.txt`, `sitemap.xml`
 
 Preview locally: `python3 -m http.server 8000`, then open http://localhost:8000.
